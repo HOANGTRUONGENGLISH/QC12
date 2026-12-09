@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocab - Green Living 2 (Đại Dương Tảo Biển)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Typography */
+        h1, h2, h3, .heading-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-color: #021d24; /* Nền đại dương sâu */
+        }
+
+        /* Ánh nắng xuyên qua mặt nước */
+        @keyframes ray-shimmer {
+            0%, 100% { opacity: 0.12; transform: skewX(-18deg) translateX(0px); }
+            50% { opacity: 0.28; transform: skewX(-15deg) translateX(18px); }
+        }
+
+        .water-ray {
+            position: absolute;
+            top: -10%;
+            width: 120px;
+            height: 85vh;
+            background: linear-gradient(180deg, rgba(103, 232, 249, 0.35) 0%, rgba(45, 212, 191, 0.12) 45%, transparent 100%);
+            filter: blur(18px);
+            animation: ray-shimmer 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng tảo biển đung đưa dưới dòng nước */
+        @keyframes kelp-sway {
+            0%, 100% { transform: rotate(-4deg) scaleY(1); }
+            50% { transform: rotate(5deg) scaleY(1.03); }
+        }
+
+        .kelp-strand {
+            transform-origin: bottom center;
+            animation: kelp-sway ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng bong bóng khí nổi lên */
+        @keyframes bubble-rise {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.6);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            50% {
+                transform: translateY(45vh) translateX(18px) scale(0.95);
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(-12px) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        .ocean-bubble {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(103, 232, 249, 0.25) 55%, rgba(20, 184, 166, 0.08) 100%);
+            border: 1px solid rgba(165, 243, 252, 0.45);
+            animation: bubble-rise linear infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Sinh vật và lá tảo trôi nhẹ */
+        @keyframes sea-drift {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(-8deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(30px) rotate(14deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .floating-item {
+            position: absolute;
+            animation: sea-drift linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.45));
+        }
+
+        /* Hiệu ứng rung lắc khi chọn sai */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Khung kính đại dương tảo biển */
+        .ocean-panel {
+            background: linear-gradient(155deg, rgba(6, 52, 62, 0.82) 0%, rgba(3, 30, 39, 0.92) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(52, 211, 153, 0.32);
+            box-shadow:
+                0 25px 55px -12px rgba(0, 0, 0, 0.72),
+                0 0 38px rgba(20, 184, 166, 0.16),
+                inset 0 0 28px rgba(103, 232, 249, 0.06);
+        }
+
+        /* Highlight từ khóa câu hỏi */
+        .question-text strong {
+            color: #6ee7b7; /* emerald-300 */
+            font-weight: 800;
+            font-size: 1.16em;
+            background: rgba(16, 185, 129, 0.18);
+            border-bottom: 2px solid rgba(52, 211, 153, 0.8);
+            padding: 2px 10px;
+            border-radius: 8px;
+            text-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #021d24; }
+        ::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #34d399; }
+    </style>
+</head>
+<body class="text-teal-50 min-h-screen relative flex items-center justify-center p-4">
+
+    <!-- Background Layer: Đại Dương Tảo Biển -->
+    <div id="background-layer" class="fixed inset-0 overflow-hidden" style="z-index: 0; pointer-events: none;">
+        <!-- Nền chuyển sắc từ mặt biển xuống đáy đại dương -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#084c61] via-[#053240] to-[#021920]"></div>
+
+        <!-- Luồng sáng mặt trời xuyên qua nước -->
+        <div class="water-ray left-[12%]" style="animation-delay: 0s;"></div>
+        <div class="water-ray left-[38%]" style="animation-delay: 2.2s; width: 150px;"></div>
+        <div class="water-ray left-[68%]" style="animation-delay: 4.1s;"></div>
+
+        <!-- Ánh sáng xanh ngọc & tảo biển mờ ảo -->
+        <div class="absolute -top-20 left-1/4 w-96 h-96 rounded-full bg-cyan-400/15 blur-3xl"></div>
+        <div class="absolute bottom-0 -left-20 w-[26rem] h-[26rem] rounded-full bg-emerald-500/15 blur-3xl"></div>
+        <div class="absolute bottom-0 -right-20 w-[26rem] h-[26rem] rounded-full bg-teal-400/15 blur-3xl"></div>
+
+        <!-- Rừng tảo biển SVG đung đưa ở đáy màn hình -->
+        <svg class="absolute bottom-0 left-0 w-full h-56 md:h-72 opacity-55" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Đáy cát đại dương -->
+            <path fill="#02141a" d="M0,280 C240,240 480,310 720,275 C960,240 1200,305 1440,268 L1440,320 L0,320 Z"></path>
+            <!-- Cụm tảo biển bên trái -->
+            <g class="kelp-strand" style="animation-duration: 6.5s;">
+                <path d="M85,320 C60,240 115,175 78,95 C68,75 88,55 95,80 C125,160 88,235 108,320 Z" fill="#065f46"></path>
+                <path d="M135,320 C165,245 110,185 152,115 C162,98 145,82 132,108 C100,175 138,242 115,320 Z" fill="#047857"></path>
+                <path d="M185,320 C165,260 205,205 182,150 C175,135 192,125 198,145 C220,200 190,260 204,320 Z" fill="#0d9488"></path>
+            </g>
+            <!-- Cụm tảo biển giữa trái -->
+            <g class="kelp-strand" style="animation-duration: 8s; animation-delay: 1.2s;">
+                <path d="M360,320 C335,255 385,200 356,145 C348,130 365,120 372,140 C395,195 362,255 378,320 Z" fill="#065f46" opacity="0.75"></path>
+                <path d="M405,320 C425,265 390,220 412,175 C418,162 406,154 398,172 C380,218 405,265 390,320 Z" fill="#0f766e" opacity="0.7"></path>
+            </g>
+            <!-- Cụm tảo biển bên phải -->
+            <g class="kelp-strand" style="animation-duration: 7.2s; animation-delay: 0.7s;">
+                <path d="M1230,320 C1205,250 1255,190 1222,125 C1214,108 1232,96 1239,118 C1268,185 1232,248 1248,320 Z" fill="#0d9488"></path>
+                <path d="M1290,320 C1325,235 1265,165 1310,85 C1320,68 1300,52 1288,80 C1252,162 1295,235 1270,320 Z" fill="#047857"></path>
+                <path d="M1355,320 C1330,245 1385,180 1352,110 C1344,92 1362,78 1370,102 C1400,175 1360,245 1376,320 Z" fill="#065f46"></path>
+            </g>
+        </svg>
+
+        <!-- Container bong bóng khí & sinh vật biển -->
+        <div id="bubbles-container" class="absolute inset-0"></div>
+        <div id="floating-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="main-content" class="relative w-full max-w-4xl transition-all duration-500" style="z-index: 10; pointer-events: auto;">
+        
+        <!-- START SCREEN -->
+        <div id="screen-start" class="ocean-panel rounded-3xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition-transform duration-300 border-t-8 border-t-emerald-400">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-[0_0_16px_rgba(52,211,153,0.5)]">🌊🌿🐠</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-5 bg-clip-text text-transparent bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 heading-font drop-shadow-[0_2px_10px_rgba(45,212,191,0.25)]">
+                Green Living 2
+            </h1>
+            <p class="text-lg md:text-xl text-teal-100/90 mb-8 font-bold">
+                <span id="total-count" class="font-black text-emerald-200 bg-emerald-400/15 px-3 py-1 rounded-lg border border-emerald-300/40 shadow-sm"></span> Từ Vựng Mới 🫧
+            </p>
+            <button id="btn-start" class="px-9 py-4 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 hover:via-teal-300 hover:to-cyan-300 text-slate-950 font-black rounded-full text-lg md:text-xl shadow-[0_10px_28px_rgba(45,212,191,0.35)] transition-all cursor-pointer transform hover:-translate-y-1 heading-font tracking-wide">
+                Bắt Đầu 🌊
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-teal-200/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- PLAYING SCREEN -->
+        <div id="screen-playing" class="ocean-panel rounded-3xl p-6 md:p-10 hidden border-t-8 border-t-emerald-400">
+            <!-- Header: Progress & Score -->
+            <div class="flex justify-between items-center mb-5 border-b border-teal-200/20 pb-4">
+                <span id="progress-text" class="text-emerald-300 font-extrabold tracking-widest uppercase text-sm md:text-base heading-font">
+                    RẶNG TẢO 1
+                </span>
+                <span id="score-text" class="bg-slate-950/70 border border-emerald-300/40 px-4 py-1.5 rounded-full text-emerald-200 font-extrabold text-sm md:text-base shadow-sm">
+                    Ngọc biển: 0 🫧
+                </span>
+            </div>
+
+            <!-- Question -->
+            <div class="mb-6 bg-slate-950/50 p-6 rounded-2xl border border-teal-300/20 shadow-inner">
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold leading-relaxed question-text text-white whitespace-pre-wrap"></h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-8">
+                <!-- Buttons will be injected here by JS -->
+            </div>
+
+            <!-- Explanation & Next Button -->
+            <div id="explanation-container" class="transition-all duration-500 overflow-hidden max-h-0 opacity-0">
+                <div class="bg-[#ecfdf5] border-l-8 border-emerald-500 rounded-r-2xl p-5 md:p-6 mb-6 shadow-lg relative overflow-hidden">
+                    <div id="rationale-text" class="hidden text-base md:text-lg">
+                        <span id="rationale-content" class="block text-slate-900 font-semibold"></span>
+                    </div>
+                </div>
+                
+                <button id="btn-next" class="w-full py-4 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 hover:via-teal-300 hover:to-cyan-300 text-slate-950 font-black rounded-2xl text-lg md:text-xl shadow-[0_8px_22px_rgba(45,212,191,0.3)] transition-all flex justify-center items-center gap-2 cursor-pointer transform hover:-translate-y-0.5 heading-font tracking-wide">
+                    Tiếp Theo
+                </button>
+            </div>
+            <div class="mt-6 text-center text-xs md:text-sm text-teal-200/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="ocean-panel rounded-3xl p-8 md:p-10 text-center transform hover:scale-[1.02] transition-transform duration-300 hidden border-t-8 border-t-emerald-400">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-[0_0_16px_rgba(52,211,153,0.5)]">🐚🏆🌊</div>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3 text-emerald-200 heading-font tracking-tight">
+                Bảng Tổng Kết
+            </h1>
+            <p id="final-message" class="text-base md:text-lg text-teal-100/90 mb-8 font-bold"></p>
+
+            <!-- Bảng Tổng Kết -->
+            <div class="max-w-md mx-auto bg-[#ecfdf5] border-2 border-emerald-300 rounded-2xl p-6 text-left shadow-xl mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-emerald-400 via-teal-500 to-cyan-600"></div>
+                <h3 class="text-xl font-extrabold text-slate-900 mb-5 border-b border-emerald-200 pb-3 text-center heading-font">Kết Quả</h3>
+                <ul class="space-y-4 text-slate-800 text-sm md:text-base font-bold">
+                    <li class="flex justify-between items-center border-b border-emerald-200/80 pb-2">
+                        <span class="flex items-center gap-2">🕒 Thời gian:</span> 
+                        <span id="end-time" class="text-teal-700 text-xs md:text-sm font-mono"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-emerald-200/80 pb-2">
+                        <span class="flex items-center gap-2">✅ Trong xanh hoàn hảo (đúng lần 1):</span> 
+                        <span id="stat-correct" class="font-black text-emerald-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-emerald-200/80 pb-2">
+                        <span class="flex items-center gap-2">⚠️ Bơi qua rặng tảo (đúng lần 2):</span> 
+                        <span id="stat-second" class="font-black text-amber-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center pb-1">
+                        <span class="flex items-center gap-2">❌ Cần lặn lại (sai 2 lần):</span> 
+                        <span id="stat-wrong" class="font-black text-rose-500 text-xl heading-font"></span>
+                    </li>
+                </ul>
+            </div>
+            
+            <button id="btn-restart" class="px-9 py-4 bg-white/10 hover:bg-white/20 border-2 border-emerald-300 text-emerald-200 hover:text-white font-black rounded-full text-lg transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md heading-font tracking-wide">
+                🔄 Làm Lại
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-teal-200/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database 23 Từ/Cụm từ vựng - Chủ đề Topic 3 - Green Living 2
+        const rawVocab = [
+            ["regulate", "v", "/ˈreɡjuleɪt/", "điều chỉnh, quản lý", "Governments regulate industrial activities to reduce pollution and protect public health."],
+            ["innovate", "v", "/ˈɪnəveɪt/", "đổi mới", "Companies innovate to create environmentally friendly products for modern consumers."],
+            ["filter", "v", "/ˈfɪltə(r)/", "lọc", "Special systems filter dirty water before it returns to rivers and lakes."],
+            ["purify", "v", "/ˈpjʊərɪfaɪ/", "làm sạch", "Modern technology helps purify drinking water for communities in rural areas."],
+            ["replant", "v", "/ˌriːˈplɑːnt/", "trồng lại", "Volunteers replant trees in damaged forests to restore natural habitats."],
+            ["renovate", "v", "/ˈrenəveɪt/", "cải tạo", "Many families renovate old houses to improve energy efficiency and reduce waste."],
+            ["embrace", "v", "/ɪmˈbreɪs/", "đón nhận", "More people embrace green lifestyles to help protect the environment."],
+            ["sustain", "v", "/səˈsteɪn/", "duy trì", "Renewable energy helps sustain economic growth without harming nature."],
+            ["get rid of", "v", "/ɡet rɪd əv/", "loại bỏ", "Communities try to get rid of plastic waste by encouraging reusable products."],
+            ["trigger", "v", "/ˈtrɪɡə(r)/", "gây ra", "Extreme weather can trigger serious environmental and social problems."],
+            ["reassess", "v", "/ˌriːəˈses/", "đánh giá lại", "Governments reassess environmental policies to improve their effectiveness."],
+            ["reappraise", "v", "/ˌriːəˈpreɪz/", "xem xét lại", "Experts reappraise energy strategies to reduce carbon emissions."],
+            ["modify", "v", "/ˈmɒdɪfaɪ/", "sửa đổi", "People modify daily habits to live in a more environmentally friendly way."],
+            ["ecosystem", "n", "/ˈiːkəʊˌsɪstəm/", "hệ sinh thái", "A healthy ecosystem supports plants, animals, and human life at the same time."],
+            ["biodiversity", "n", "/ˌbaɪəʊdaɪˈvɜːsəti/", "đa dạng sinh học", "Biodiversity is important because every species plays a role in nature."],
+            ["carbon footprint", "n", "/ˌkɑːbən ˈfʊtprɪnt/", "lượng khí thải carbon", "People reduce their carbon footprint by using public transportation and saving energy."],
+            ["habitat", "n", "/ˈhæbɪtæt/", "môi trường sống", "Forests provide natural habitats for many animals and plant species."],
+            ["deforestation", "n", "/diːˌfɒrɪˈsteɪʃən/", "nạn phá rừng", "Deforestation causes serious environmental damage and loss of wildlife."],
+            ["organic farming", "n", "/ɔːˌɡænɪk ˈfɑːmɪŋ/", "nông nghiệp hữu cơ", "Organic farming avoids harmful chemicals and protects soil quality."],
+            ["hydropower", "n", "/ˈhaɪdrəʊpaʊə(r)/", "thủy điện", "Hydropower provides renewable energy for many countries around the world."],
+            ["overuse", "n", "/ˌəʊvəˈjuːs/", "sự lạm dụng", "The overuse of natural resources creates long-term environmental problems."],
+            ["landfill", "n", "/ˈlændfɪl/", "bãi chôn lấp rác", "Large amounts of waste end up in landfill sites every year."],
+            ["scarcity", "n", "/ˈskeəsəti/", "sự khan hiếm", "Water scarcity affects millions of people in dry regions around the world."]
+        ];
+
+        document.getElementById('total-count').innerText = rawVocab.length;
+
+        // Sinh Quiz Động và Xáo trộn
+        const quizData = rawVocab.map((item, index) => {
+            const word = item[0];
+            const type = item[1];
+            const ipa = item[2];
+            const meaning = item[3];
+            const example = item[4];
+
+            let wrongMeanings = [];
+            
+            // Random 3 đáp án nhiễu khác nghĩa đúng và không trùng nhau
+            while (wrongMeanings.length < 3) {
+                const randomItem = rawVocab[Math.floor(Math.random() * rawVocab.length)];
+                if (randomItem[3] !== meaning && !wrongMeanings.includes(randomItem[3])) {
+                    wrongMeanings.push(randomItem[3]);
+                }
+            }
+            
+            const options = [
+                { text: meaning, isCorrect: true },
+                { text: wrongMeanings[0], isCorrect: false },
+                { text: wrongMeanings[1], isCorrect: false },
+                { text: wrongMeanings[2], isCorrect: false }
+            ];
+
+            return {
+                questionNumber: index + 1,
+                word: word,
+                question: `Nghĩa của từ/cụm từ **${word}** là gì?`,
+                answerOptions: options,
+                rationale: `
+                    <div class="flex items-center flex-wrap gap-2 md:gap-3 mb-2 md:mb-3">
+                        <span class="text-2xl md:text-3xl font-extrabold text-teal-950 heading-font">${word}</span>
+                        <span class="bg-emerald-200 border border-emerald-500 px-2.5 py-0.5 rounded-md text-teal-950 font-bold text-sm md:text-base shadow-sm">${type}</span>
+                        <span class="text-teal-700 tracking-wide font-bold text-base md:text-lg">${ipa}</span>
+                        <button onclick="speakWord('${word.replace(/'/g, "\\'")}')" class="p-2 bg-teal-900 hover:bg-teal-800 text-emerald-200 rounded-full transition-colors flex items-center justify-center w-9 h-9 md:w-10 md:h-10 shadow-md cursor-pointer" title="Nghe phát âm">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="text-slate-800 font-semibold text-base md:text-lg leading-relaxed mt-3 border-t border-emerald-300 pt-3">
+                        <span class="text-emerald-600 text-xl">🌿</span> <span class="font-medium italic text-slate-900">${example}</span>
+                    </div>`
+            };
+        });
+
+        // Tạo hiệu ứng bong bóng khí nổi lên và sinh vật biển/tảo trôi nhẹ
+        function createOceanElements() {
+            const bubblesContainer = document.getElementById('bubbles-container');
+            for (let i = 0; i < 42; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'ocean-bubble';
+                const size = Math.random() * 14 + 5;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDuration = `${Math.random() * 10 + 8}s`;
+                bubble.style.animationDelay = `${Math.random() * 12}s`;
+                bubblesContainer.appendChild(bubble);
+            }
+
+            const floatingContainer = document.getElementById('floating-container');
+            const icons = ['🌿', '🫧', '🐠', '🪸', '🐚', '🐢'];
+            for (let i = 0; i < 16; i++) {
+                const item = document.createElement('div');
+                item.className = 'floating-item';
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.left = `${Math.random() * 100}%`;
+                item.style.animationDuration = `${Math.random() * 14 + 14}s`;
+                item.style.animationDelay = `${Math.random() * 16}s`;
+                item.style.fontSize = `${Math.random() * 0.9 + 1.2}rem`;
+                floatingContainer.appendChild(item);
+            }
+        }
+
+        // Biến trạng thái
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctSecondTry = 0;
+        let failedQuestions = 0;
+        let attempts = 0; 
+        let hasAnswered = false;
+        let currentShuffledOptions = []; 
+
+        // DOM Elements
+        const screenStart = document.getElementById('screen-start');
+        const screenPlaying = document.getElementById('screen-playing');
+        const screenEnd = document.getElementById('screen-end');
+        
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationContainer = document.getElementById('explanation-container');
+        
+        const rationaleText = document.getElementById('rationale-text');
+        const rationaleContent = document.getElementById('rationale-content');
+        const btnNext = document.getElementById('btn-next');
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function formatMarkdownBold(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctSecondTry = 0;
+            failedQuestions = 0;
+            hasAnswered = false;
+            
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenPlaying.classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            attempts = 0;
+            
+            const currentQ = quizData[currentQuestionIndex];
+            
+            progressText.innerText = `RẶNG TẢO ${currentQuestionIndex + 1} / ${quizData.length}`;
+            scoreText.innerText = `Ngọc biển: ${score} 🫧`;
+            
+            questionText.innerHTML = formatMarkdownBold(currentQ.question);
+            
+            currentShuffledOptions = shuffleArray(currentQ.answerOptions);
+            
+            optionsContainer.innerHTML = '';
+            currentShuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-teal-950/55 border-teal-300/25 hover:bg-emerald-400/15 hover:border-emerald-300 hover:shadow-[0_6px_18px_rgba(52,211,153,0.2)] text-teal-50 cursor-pointer shadow-sm font-bold";
+                btn.innerText = option.text;
+                btn.onclick = () => handleAnswer(index, option.isCorrect);
+                optionsContainer.appendChild(btn);
+            });
+
+            explanationContainer.classList.remove('max-h-[800px]', 'opacity-100');
+            explanationContainer.classList.add('max-h-0', 'opacity-0');
+            rationaleText.className = "hidden"; 
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                btnNext.innerText = 'Tiếp Theo';
+            } else {
+                btnNext.innerText = 'Nổi Lên Mặt Biển 🌊';
+            }
+        }
+
+        function handleAnswer(selectedIndex, isCorrect) {
+            if (hasAnswered) return;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const buttons = optionsContainer.children;
+            const btn = buttons[selectedIndex];
+
+            if (isCorrect) {
+                hasAnswered = true;
+                if (attempts === 0) {
+                    score++; 
+                    scoreText.innerText = `Ngọc biển: ${score} 🫧`;
+                } else if (attempts === 1) {
+                    correctSecondTry++; 
+                }
+                
+                // Đáp án đúng: Xanh ngọc tảo biển phát sáng
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-400/25 border-emerald-300 text-emerald-100 shadow-[0_6px_22px_rgba(52,211,153,0.35)] font-black";
+                
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i !== selectedIndex && !buttons[i].classList.contains('bg-rose-500/25')) {
+                        buttons[i].className += " opacity-40 cursor-not-allowed";
+                    }
+                }
+                
+                speakWord(currentQ.word);
+                showRationale(currentQ);
+            } else {
+                attempts++;
+                
+                // Đáp án sai: Đỏ san hô + rung lắc
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-rose-500/25 border-rose-400 text-rose-200 animate-shake";
+                btn.disabled = true; 
+                
+                setTimeout(() => {
+                    btn.classList.remove('animate-shake');
+                }, 400);
+
+                if (attempts >= 2) {
+                    hasAnswered = true;
+                    failedQuestions++; 
+                    
+                    for (let i = 0; i < buttons.length; i++) {
+                        buttons[i].disabled = true;
+                        if (currentShuffledOptions[i].isCorrect) {
+                            buttons[i].className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-400/25 border-emerald-300 text-emerald-100 shadow-[0_6px_22px_rgba(52,211,153,0.35)] font-black";
+                        } else if (!buttons[i].classList.contains('bg-rose-500/25')) {
+                            buttons[i].className += " opacity-40 cursor-not-allowed";
+                        }
+                    }
+                    speakWord(currentQ.word);
+                    showRationale(currentQ);
+                }
+            }
+        }
+
+        function showRationale(currentQ) {
+            rationaleContent.innerHTML = currentQ.rationale;
+            rationaleText.className = "block text-base md:text-lg";
+            
+            explanationContainer.classList.remove('max-h-0', 'opacity-0');
+            explanationContainer.classList.add('max-h-[800px]', 'opacity-100');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            screenPlaying.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+            
+            const finalMessage = document.getElementById('final-message');
+            if (score >= quizData.length * 0.9) {
+                finalMessage.innerText = "Xuất sắc! Bạn đã chinh phục trọn vẹn đại dương tảo biển xanh mát! 🌊🌿";
+            } else if (score >= quizData.length * 0.5) {
+                finalMessage.innerText = "Tiến bộ rất tốt! Tiếp tục khám phá sâu hơn nữa nhé! 🐠";
+            } else {
+                finalMessage.innerText = "Đại dương xanh vẫn còn nhiều kho báu từ vựng đang chờ bạn. Thử lại nào! 🫧";
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('vi-VN');
+            
+            document.getElementById('end-time').innerText = `${timeString}, ${dateString}`;
+            document.getElementById('stat-correct').innerText = `${score}`;
+            document.getElementById('stat-second').innerText = `${correctSecondTry}`;
+            document.getElementById('stat-wrong').innerText = `${failedQuestions}`;
+        }
+
+        // Phát âm giọng Anh-Úc (en-AU)
+        let availableVoices = [];
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                availableVoices = window.speechSynthesis.getVoices();
+            };
+        }
+
+        window.speakWord = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const auVoices = availableVoices.filter(v => v.lang.startsWith('en-AU'));
+                if (auVoices.length > 0) {
+                    const preferredVoice = auVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || auVoices[0];
+                    utterance.voice = preferredVoice;
+                } else {
+                    const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+                    if (englishVoices.length > 0) {
+                        utterance.voice = englishVoices[0];
+                    }
+                }
+                
+                utterance.lang = 'en-AU';
+                utterance.rate = 0.85; 
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                try { window.speechSynthesis.speak(utterance); } catch (e) {}
+            }
+        };
+
+        function initApp() {
+            createOceanElements();
+            document.getElementById('btn-start').addEventListener('click', startGame);
+            document.getElementById('btn-restart').addEventListener('click', startGame);
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    if (!screenPlaying.classList.contains('hidden') && hasAnswered) {
+                        event.preventDefault(); 
+                        nextQuestion();
+                    } else if (!screenStart.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    } else if (!screenEnd.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    }
+                }
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
