@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocab - Urbanization 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Typography */
+        h1, h2, h3, .heading-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffedd5; /* Nền cam kem mùa thu ấm áp */
+        }
+
+        /* Ánh nắng chiều thu tỏa sáng dịu nhẹ */
+        @keyframes autumn-sun {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .autumn-sun-glow {
+            animation: autumn-sun 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Quả bí ngô lắc lư nhẹ trên luống */
+        @keyframes pumpkin-bob {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        .pumpkin-ground {
+            transform-origin: bottom center;
+            animation: pumpkin-bob ease-in-out infinite;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 8px rgba(124, 45, 18, 0.25));
+        }
+
+        /* Lá phong & bí ngô bay nhẹ trong gió thu */
+        @keyframes autumn-drift {
+            0% {
+                transform: translateY(-12vh) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(48vh) translateX(40px) rotate(140deg) scale(1);
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(108vh) translateX(-30px) rotate(290deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+        .autumn-item {
+            position: absolute;
+            top: 0;
+            animation: autumn-drift linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 6px rgba(154, 52, 18, 0.22));
+        }
+
+        /* Hiệu ứng rung lắc khi chọn sai */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Khung kính mờ chủ đề Vườn Bí Ngô */
+        .pumpkin-panel {
+            background: linear-gradient(155deg, rgba(255, 251, 245, 0.92) 0%, rgba(255, 243, 224, 0.9) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(234, 88, 12, 0.3);
+            box-shadow:
+                0 24px 50px -12px rgba(124, 45, 18, 0.22),
+                0 0 30px rgba(251, 146, 60, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        /* Highlight từ khóa câu hỏi */
+        .question-text strong {
+            color: #9a3412; /* orange-800 */
+            font-weight: 800;
+            font-size: 1.15em;
+            background: linear-gradient(120deg, rgba(253, 186, 116, 0.45) 0%, rgba(254, 215, 170, 0.65) 100%);
+            border-bottom: 2.5px solid #ea580c;
+            padding: 2px 10px;
+            border-radius: 8px;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #ffedd5; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+    </style>
+</head>
+<body class="text-orange-950 min-h-screen relative flex items-center justify-center p-4">
+
+    <!-- Background Layer: Vườn Bí Ngô Mùa Thu -->
+    <div id="background-layer" class="fixed inset-0 overflow-hidden" style="z-index: 0; pointer-events: none;">
+        <!-- Bầu trời chiều thu ấm áp chuyển sắc cam đào đến vàng cam -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#fff7ed] via-[#fed7aa] via-55% to-[#fb923c]"></div>
+
+        <!-- Ánh nắng thu vàng cam -->
+        <div class="autumn-sun-glow absolute top-8 right-10 md:top-12 md:right-20 w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-amber-100 via-orange-300 to-orange-500 shadow-[0_0_80px_28px_rgba(249,115,22,0.4)]"></div>
+
+        <!-- Đồi mùa thu và luống vườn bí ngô ở chân trời -->
+        <svg class="absolute bottom-0 left-0 w-full h-[28vh] md:h-[33vh]" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Đồi thu xa -->
+            <path fill="#f97316" fill-opacity="0.32" d="M0,145 C290,85 540,175 860,115 C1130,68 1310,128 1440,102 L1440,300 L0,300 Z"></path>
+            <!-- Luống dây leo xanh rêu -->
+            <path fill="#4d7c0f" fill-opacity="0.52" d="M0,185 C270,138 600,220 930,168 C1190,128 1335,185 1440,162 L1440,300 L0,300 Z"></path>
+            <!-- Đồi cam đất ấm -->
+            <path fill="#c2410c" fill-opacity="0.68" d="M0,224 C320,180 620,255 970,208 C1215,172 1350,220 1440,204 L1440,300 L0,300 Z"></path>
+            <!-- Đất vườn gần -->
+            <path fill="#7c2d12" fill-opacity="0.86" d="M0,256 C300,226 660,285 1030,244 C1245,220 1365,252 1440,242 L1440,300 L0,300 Z"></path>
+        </svg>
+
+        <!-- Hàng bí ngô nằm trên luống vườn ở chân màn hình -->
+        <div id="pumpkins-row" class="absolute bottom-1 left-0 right-0 flex justify-around items-end px-3 opacity-90"></div>
+
+        <!-- Container lá thu và bí ngô bay nhẹ -->
+        <div id="autumn-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="main-content" class="relative w-full max-w-4xl transition-all duration-500" style="z-index: 10; pointer-events: auto;">
+        
+        <!-- START SCREEN -->
+        <div id="screen-start" class="pumpkin-panel rounded-3xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition-transform duration-300 border-t-8 border-t-orange-500">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-sm">🎃🍁🧡</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-5 bg-clip-text text-transparent bg-gradient-to-r from-orange-700 via-amber-600 to-emerald-700 heading-font">
+                Urbanization 2
+            </h1>
+            <p class="text-lg md:text-xl text-orange-900/90 mb-8 font-bold">
+                <span id="total-count" class="font-black text-orange-800 bg-orange-200/80 px-3 py-1 rounded-lg border border-orange-400/60 shadow-sm"></span> Từ Vựng Mới 🎃
+            </p>
+            <button id="btn-start" class="px-9 py-4 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500 hover:from-orange-500 hover:via-amber-400 hover:to-orange-400 text-white font-black rounded-full text-lg md:text-xl shadow-[0_10px_25px_rgba(234,88,12,0.38)] transition-all cursor-pointer transform hover:-translate-y-1 heading-font tracking-wide">
+                Bắt Đầu 🎃
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-orange-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- PLAYING SCREEN -->
+        <div id="screen-playing" class="pumpkin-panel rounded-3xl p-6 md:p-10 hidden border-t-8 border-t-orange-500">
+            <!-- Header: Progress & Score -->
+            <div class="flex justify-between items-center mb-5 border-b border-orange-400/35 pb-4">
+                <span id="progress-text" class="text-orange-800 font-extrabold tracking-widest uppercase text-sm md:text-base heading-font">
+                    BÍ NGÔ 1
+                </span>
+                <span id="score-text" class="bg-orange-100/90 border border-orange-400/60 px-4 py-1.5 rounded-full text-orange-900 font-extrabold text-sm md:text-base shadow-sm">
+                    Thu hoạch: 0 🎃
+                </span>
+            </div>
+
+            <!-- Question -->
+            <div class="mb-6 bg-white/80 p-6 rounded-2xl border border-orange-300/60 shadow-inner">
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold leading-relaxed question-text text-orange-950 whitespace-pre-wrap"></h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-8">
+                <!-- Buttons will be injected here by JS -->
+            </div>
+
+            <!-- Explanation & Next Button -->
+            <div id="explanation-container" class="transition-all duration-500 overflow-hidden max-h-0 opacity-0">
+                <div class="bg-orange-50/95 border-l-8 border-emerald-600 rounded-r-2xl p-5 md:p-6 mb-6 shadow-md relative overflow-hidden">
+                    <div id="rationale-text" class="hidden text-base md:text-lg">
+                        <span id="rationale-content" class="block text-orange-950 font-semibold"></span>
+                    </div>
+                </div>
+                
+                <button id="btn-next" class="w-full py-4 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500 hover:from-orange-500 hover:via-amber-400 hover:to-orange-400 text-white font-black rounded-2xl text-lg md:text-xl shadow-[0_8px_20px_rgba(234,88,12,0.32)] transition-all flex justify-center items-center gap-2 cursor-pointer transform hover:-translate-y-0.5 heading-font tracking-wide">
+                    Tiếp Theo
+                </button>
+            </div>
+            <div class="mt-6 text-center text-xs md:text-sm text-orange-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="pumpkin-panel rounded-3xl p-8 md:p-10 text-center transform hover:scale-[1.02] transition-transform duration-300 hidden border-t-8 border-t-orange-500">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-sm">🎃🏆🍁</div>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-orange-700 via-amber-600 to-emerald-700 heading-font tracking-tight">
+                Bảng Tổng Kết
+            </h1>
+            <p id="final-message" class="text-base md:text-lg text-orange-900/90 mb-8 font-bold"></p>
+
+            <!-- Bảng Tổng Kết -->
+            <div class="max-w-md mx-auto bg-white/85 border-2 border-orange-300/70 rounded-2xl p-6 text-left shadow-lg mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-orange-500 via-amber-500 to-emerald-600"></div>
+                <h3 class="text-xl font-extrabold text-orange-900 mb-5 border-b border-orange-200 pb-3 text-center heading-font">Kết Quả Thu Hoạch</h3>
+                <ul class="space-y-4 text-orange-950 text-sm md:text-base font-bold">
+                    <li class="flex justify-between items-center border-b border-orange-100 pb-2">
+                        <span class="flex items-center gap-2">🕒 Thời gian:</span> 
+                        <span id="end-time" class="text-orange-700 text-xs md:text-sm font-mono"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-orange-100 pb-2">
+                        <span class="flex items-center gap-2">✅ Bí chín mọng (đúng lần 1):</span> 
+                        <span id="stat-correct" class="font-black text-emerald-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-orange-100 pb-2">
+                        <span class="flex items-center gap-2">⚠️ Hái lại (đúng lần 2):</span> 
+                        <span id="stat-second" class="font-black text-amber-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center pb-1">
+                        <span class="flex items-center gap-2">❌ Quên hái (sai 2 lần):</span> 
+                        <span id="stat-wrong" class="font-black text-rose-600 text-xl heading-font"></span>
+                    </li>
+                </ul>
+            </div>
+            
+            <button id="btn-restart" class="px-9 py-4 bg-white/90 hover:bg-orange-100 border-2 border-orange-500 text-orange-800 hover:text-orange-950 font-black rounded-full text-lg transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md heading-font tracking-wide">
+                🔄 Làm Lại
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-orange-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database 27 Từ/Cụm từ vựng - Chủ đề Topic 4 - Urbanization 2
+        const rawVocab = [
+            ["urbanization", "n", "/ˌɜːbənaɪˈzeɪʃən/", "sự đô thị hóa", "Urbanization creates more job opportunities but also increases pressure on public services."],
+            ["infrastructure", "n", "/ˈɪnfrəˌstrʌktʃə(r)/", "cơ sở hạ tầng", "Strong infrastructure helps cities provide better transportation and healthcare systems."],
+            ["migration", "n", "/maɪˈɡreɪʃən/", "sự di cư", "Rural-to-urban migration changes the population structure in many developing countries."],
+            ["overpopulation", "n", "/ˌəʊvəˌpɒpjəˈleɪʃən/", "tình trạng quá đông dân", "Overpopulation creates serious problems such as pollution and housing shortages in cities."],
+            ["congestion", "n", "/kənˈdʒestʃən/", "sự tắc nghẽn", "Traffic congestion affects daily life and increases travel time for workers."],
+            ["blockage", "n", "/ˈblɒkɪdʒ/", "sự tắc nghẽn", "Road blockage often causes delays and frustration during rush hours."],
+            ["overcrowding", "n", "/ˌəʊvəˈkraʊdɪŋ/", "sự quá tải dân số", "Overcrowding reduces living quality and places pressure on public facilities."],
+            ["urban sprawl", "n", "/ˌɜːbən ˈsprɔːl/", "sự mở rộng đô thị", "Urban sprawl reduces green space and increases dependence on private vehicles."],
+            ["skyscraper", "n", "/ˈskaɪˌskreɪpə(r)/", "tòa nhà chọc trời", "Modern skyscrapers dominate the skyline in many large cities around the world."],
+            ["slum", "n", "/slʌm/", "khu ổ chuột", "Many families live in slums because they cannot afford proper housing in the city center."],
+            ["suburb", "n", "/ˈsʌbɜːb/", "vùng ngoại ô", "Many workers choose to live in suburbs to avoid noise and pollution in the city center."],
+            ["outskirts", "n", "/ˈaʊtskɜːts/", "vùng ven", "Factories are often built on the outskirts of large cities."],
+            ["commuter", "n", "/kəˈmjuːtə(r)/", "người đi làm xa", "Daily commuters spend long hours traveling between home and work."],
+            ["evolution", "n", "/ˌiːvəˈluːʃən/", "sự phát triển, tiến hóa", "The evolution of cities reflects economic and technological progress over time."],
+            ["gentrification", "n", "/ˌdʒentrɪfɪˈkeɪʃən/", "sự tái thiết đô thị", "Gentrification increases property values but may force poor residents to relocate."],
+            ["conveyance", "n", "/kənˈveɪəns/", "phương tiện vận chuyển", "Public conveyance plays an important role in reducing traffic congestion."],
+            ["sanitation", "n", "/ˌsænɪˈteɪʃən/", "điều kiện vệ sinh", "Good sanitation improves public health and prevents the spread of disease."],
+            ["irrigation", "n", "/ˌɪrɪˈɡeɪʃən/", "sự tưới tiêu", "Efficient irrigation supports agriculture in areas near expanding urban regions."],
+            ["deficit", "n", "/ˈdefɪsɪt/", "sự thiếu hụt", "Housing deficit becomes a serious issue in rapidly growing cities."],
+            ["industrialization", "n", "/ɪnˌdʌstriəlaɪˈzeɪʃən/", "sự công nghiệp hóa", "Industrialization attracts workers from rural areas to urban centers."],
+            ["dweller", "n", "/ˈdwelə(r)/", "cư dân", "City dwellers often face challenges such as noise and air pollution."],
+            ["inhabitant", "n", "/ɪnˈhæbɪtənt/", "cư dân", "Urban inhabitants rely heavily on public transportation and modern infrastructure."],
+            ["density", "n", "/ˈdensəti/", "mật độ", "High population density creates pressure on housing and transportation systems."],
+            ["disparity", "n", "/dɪˈspærəti/", "sự chênh lệch", "Economic disparity often appears between urban and rural communities."],
+            ["discrepancy", "n", "/dɪˈskrepənsi/", "sự khác biệt", "There is a clear discrepancy between living conditions in rich and poor neighborhoods."],
+            ["public transit", "n", "/ˌpʌblɪk ˈtrænzɪt/", "giao thông công cộng", "Reliable public transit helps reduce pollution and traffic problems in cities."],
+            ["urban decay", "n", "/ˌɜːbən dɪˈkeɪ/", "sự xuống cấp đô thị", "Urban decay affects old neighborhoods that lack investment and maintenance."]
+        ];
+
+        document.getElementById('total-count').innerText = rawVocab.length;
+
+        // Sinh Quiz Động và Xáo trộn
+        const quizData = rawVocab.map((item, index) => {
+            const word = item[0];
+            const type = item[1];
+            const ipa = item[2];
+            const meaning = item[3];
+            const example = item[4];
+
+            let wrongMeanings = [];
+            
+            // Random 3 đáp án nhiễu khác nghĩa đúng và không trùng nhau
+            while (wrongMeanings.length < 3) {
+                const randomItem = rawVocab[Math.floor(Math.random() * rawVocab.length)];
+                if (randomItem[3] !== meaning && !wrongMeanings.includes(randomItem[3])) {
+                    wrongMeanings.push(randomItem[3]);
+                }
+            }
+            
+            const options = [
+                { text: meaning, isCorrect: true },
+                { text: wrongMeanings[0], isCorrect: false },
+                { text: wrongMeanings[1], isCorrect: false },
+                { text: wrongMeanings[2], isCorrect: false }
+            ];
+
+            return {
+                questionNumber: index + 1,
+                word: word,
+                question: `Nghĩa của từ/cụm từ **${word}** là gì?`,
+                answerOptions: options,
+                rationale: `
+                    <div class="flex items-center flex-wrap gap-2 md:gap-3 mb-2 md:mb-3">
+                        <span class="text-2xl md:text-3xl font-extrabold text-orange-800 heading-font">${word}</span>
+                        <span class="bg-emerald-100 border border-emerald-400/70 px-2.5 py-0.5 rounded-md text-emerald-800 font-bold text-sm md:text-base shadow-sm">${type}</span>
+                        <span class="text-orange-700 tracking-wide font-bold text-base md:text-lg">${ipa}</span>
+                        <button onclick="speakWord('${word.replace(/'/g, "\\'")}')" class="p-2 bg-orange-500 hover:bg-orange-400 text-white rounded-full transition-colors flex items-center justify-center w-9 h-9 md:w-10 md:h-10 shadow-md cursor-pointer" title="Nghe phát âm">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="text-orange-950 font-semibold text-base md:text-lg leading-relaxed mt-3 border-t border-orange-300/60 pt-3">
+                        <span class="text-orange-600 text-xl">🎃</span> <span class="font-medium italic text-orange-900">${example}</span>
+                    </div>`
+            };
+        });
+
+        // Tạo khung cảnh vườn bí ngô và lá thu bay
+        function createPumpkinPatchScene() {
+            const pumpkinsRow = document.getElementById('pumpkins-row');
+            const groundIcons = ['🎃', '🌿', '🎃', '🍂', '🎃', '🌱'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.className = 'pumpkin-ground select-none';
+                el.innerText = groundIcons[i % groundIcons.length];
+                el.style.fontSize = el.innerText === '🎃'
+                    ? `${Math.random() * 1.2 + 2.2}rem`
+                    : `${Math.random() * 0.8 + 1.4}rem`;
+                el.style.animationDuration = `${Math.random() * 2.5 + 3.5}s`;
+                el.style.animationDelay = `${-Math.random() * 4}s`;
+                pumpkinsRow.appendChild(el);
+            }
+
+            const autumnContainer = document.getElementById('autumn-container');
+            const driftIcons = ['🍁', '🍂', '🎃', '🧡', '✨', '🍃'];
+            for (let i = 0; i < 20; i++) {
+                const item = document.createElement('div');
+                item.className = 'autumn-item select-none';
+                item.innerText = driftIcons[Math.floor(Math.random() * driftIcons.length)];
+                item.style.left = `${Math.random() * 94 + 3}%`;
+                item.style.animationDuration = `${Math.random() * 11 + 11}s`;
+                item.style.animationDelay = `${-Math.random() * 20}s`;
+                item.style.fontSize = `${Math.random() * 0.9 + 1.15}rem`;
+                autumnContainer.appendChild(item);
+            }
+        }
+
+        // Biến trạng thái
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctSecondTry = 0;
+        let failedQuestions = 0;
+        let attempts = 0; 
+        let hasAnswered = false;
+        let currentShuffledOptions = []; 
+
+        // DOM Elements
+        const screenStart = document.getElementById('screen-start');
+        const screenPlaying = document.getElementById('screen-playing');
+        const screenEnd = document.getElementById('screen-end');
+        
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationContainer = document.getElementById('explanation-container');
+        
+        const rationaleText = document.getElementById('rationale-text');
+        const rationaleContent = document.getElementById('rationale-content');
+        const btnNext = document.getElementById('btn-next');
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function formatMarkdownBold(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctSecondTry = 0;
+            failedQuestions = 0;
+            hasAnswered = false;
+            
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenPlaying.classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            attempts = 0;
+            
+            const currentQ = quizData[currentQuestionIndex];
+            
+            progressText.innerText = `BÍ NGÔ ${currentQuestionIndex + 1} / ${quizData.length}`;
+            scoreText.innerText = `Thu hoạch: ${score} 🎃`;
+            
+            questionText.innerHTML = formatMarkdownBold(currentQ.question);
+            
+            currentShuffledOptions = shuffleArray(currentQ.answerOptions);
+            
+            optionsContainer.innerHTML = '';
+            currentShuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-white/90 border-orange-300/60 hover:bg-orange-100/80 hover:border-orange-500 hover:shadow-[0_6px_16px_rgba(234,88,12,0.18)] text-orange-950 cursor-pointer shadow-sm font-bold";
+                btn.innerText = option.text;
+                btn.onclick = () => handleAnswer(index, option.isCorrect);
+                optionsContainer.appendChild(btn);
+            });
+
+            explanationContainer.classList.remove('max-h-[800px]', 'opacity-100');
+            explanationContainer.classList.add('max-h-0', 'opacity-0');
+            rationaleText.className = "hidden"; 
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                btnNext.innerText = 'Tiếp Theo';
+            } else {
+                btnNext.innerText = 'Thu Hoạch Vườn Bí 🎃';
+            }
+        }
+
+        function handleAnswer(selectedIndex, isCorrect) {
+            if (hasAnswered) return;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const buttons = optionsContainer.children;
+            const btn = buttons[selectedIndex];
+
+            if (isCorrect) {
+                hasAnswered = true;
+                if (attempts === 0) {
+                    score++; 
+                    scoreText.innerText = `Thu hoạch: ${score} 🎃`;
+                } else if (attempts === 1) {
+                    correctSecondTry++; 
+                }
+                
+                // Đáp án đúng: Xanh lá cuống bí tươi tắn
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-100 border-emerald-500 text-emerald-900 shadow-[0_6px_18px_rgba(16,185,129,0.25)] font-black";
+                
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i !== selectedIndex && !buttons[i].classList.contains('bg-rose-100')) {
+                        buttons[i].className += " opacity-45 cursor-not-allowed";
+                    }
+                }
+                
+                speakWord(currentQ.word);
+                showRationale(currentQ);
+            } else {
+                attempts++;
+                
+                // Đáp án sai: Đỏ hồng nhẹ + rung lắc
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-rose-100 border-rose-400 text-rose-800 animate-shake";
+                btn.disabled = true; 
+                
+                setTimeout(() => {
+                    btn.classList.remove('animate-shake');
+                }, 400);
+
+                if (attempts >= 2) {
+                    hasAnswered = true;
+                    failedQuestions++; 
+                    
+                    for (let i = 0; i < buttons.length; i++) {
+                        buttons[i].disabled = true;
+                        if (currentShuffledOptions[i].isCorrect) {
+                            buttons[i].className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-100 border-emerald-500 text-emerald-900 shadow-[0_6px_18px_rgba(16,185,129,0.25)] font-black";
+                        } else if (!buttons[i].classList.contains('bg-rose-100')) {
+                            buttons[i].className += " opacity-45 cursor-not-allowed";
+                        }
+                    }
+                    speakWord(currentQ.word);
+                    showRationale(currentQ);
+                }
+            }
+        }
+
+        function showRationale(currentQ) {
+            rationaleContent.innerHTML = currentQ.rationale;
+            rationaleText.className = "block text-base md:text-lg";
+            
+            explanationContainer.classList.remove('max-h-0', 'opacity-0');
+            explanationContainer.classList.add('max-h-[800px]', 'opacity-100');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            screenPlaying.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+            
+            const finalMessage = document.getElementById('final-message');
+            if (score >= quizData.length * 0.9) {
+                finalMessage.innerText = "Mùa thu bội thu! Vườn bí ngô từ vựng của bạn thật rực rỡ! 🎃🍁";
+            } else if (score >= quizData.length * 0.5) {
+                finalMessage.innerText = "Thu hoạch rất khá! Cố gắng thêm chút nữa để giỏ bí đầy ắp nhé! 🎃";
+            } else {
+                finalMessage.innerText = "Vườn bí cần thêm chút chăm sóc. Thử lại lần nữa nhé! 🌱";
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('vi-VN');
+            
+            document.getElementById('end-time').innerText = `${timeString}, ${dateString}`;
+            document.getElementById('stat-correct').innerText = `${score}`;
+            document.getElementById('stat-second').innerText = `${correctSecondTry}`;
+            document.getElementById('stat-wrong').innerText = `${failedQuestions}`;
+        }
+
+        // Phát âm giọng Anh-Úc (en-AU)
+        let availableVoices = [];
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                availableVoices = window.speechSynthesis.getVoices();
+            };
+        }
+
+        window.speakWord = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const auVoices = availableVoices.filter(v => v.lang.startsWith('en-AU'));
+                if (auVoices.length > 0) {
+                    const preferredVoice = auVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || auVoices[0];
+                    utterance.voice = preferredVoice;
+                } else {
+                    const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+                    if (englishVoices.length > 0) {
+                        utterance.voice = englishVoices[0];
+                    }
+                }
+                
+                utterance.lang = 'en-AU';
+                utterance.rate = 0.85; 
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                try { window.speechSynthesis.speak(utterance); } catch (e) {}
+            }
+        };
+
+        function initApp() {
+            createPumpkinPatchScene();
+            document.getElementById('btn-start').addEventListener('click', startGame);
+            document.getElementById('btn-restart').addEventListener('click', startGame);
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    if (!screenPlaying.classList.contains('hidden') && hasAnswered) {
+                        event.preventDefault(); 
+                        nextQuestion();
+                    } else if (!screenStart.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    } else if (!screenEnd.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    }
+                }
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
