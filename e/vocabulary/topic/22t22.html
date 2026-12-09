@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocab - Cultural Diversity 5</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts cho chủ đề Vườn Chuối tươi mát -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Typography */
+        h1, h2, h3, .heading-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-color: #ecfccb; /* Nền xanh cốm nắng nhẹ */
+        }
+
+        /* Hiệu ứng lá chuối đung đưa trong gió */
+        @keyframes leaf-sway {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            50% { transform: rotate(4deg) scale(1.03); }
+        }
+
+        .banana-leaf-sway {
+            animation: leaf-sway 7s ease-in-out infinite;
+            transform-origin: bottom left;
+        }
+
+        .banana-leaf-sway-right {
+            animation: leaf-sway 8s ease-in-out infinite reverse;
+            transform-origin: bottom right;
+        }
+
+        /* Hiệu ứng chuối & lá bay lơ lửng */
+        @keyframes float-garden {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.7;
+            }
+            88% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(30px) rotate(220deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2.2rem;
+            animation: float-garden linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(101, 163, 13, 0.22));
+        }
+
+        /* Ánh nắng vườn nhiệt đới */
+        @keyframes sun-glow {
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.12); opacity: 0.65; }
+        }
+
+        .sun-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(65px);
+            animation: sun-glow 9s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng rung lắc khi chọn sai */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Glassmorphism Vườn Chuối */
+        .glass-panel {
+            background: rgba(255, 254, 245, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(132, 204, 22, 0.35);
+            box-shadow: 0 24px 50px -12px rgba(54, 83, 20, 0.2), 0 0 28px rgba(250, 204, 21, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Highlight từ khóa câu hỏi */
+        .question-text strong {
+            color: #365314; /* lime-900 */
+            font-weight: 800;
+            font-size: 1.15em;
+            background: linear-gradient(120deg, #fef08a 0%, #d9f99d 100%);
+            border: 1.5px solid rgba(132, 204, 22, 0.55);
+            padding: 2px 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(234, 179, 8, 0.18);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #ecfccb; }
+        ::-webkit-scrollbar-thumb { background: #84cc16; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #eab308; }
+    </style>
+</head>
+<body class="text-lime-950 min-h-screen relative flex items-center justify-center p-4">
+
+    <!-- Background Layer: Vườn Chuối Nhiệt Đới -->
+    <div id="background-layer" class="fixed inset-0 overflow-hidden" style="z-index: 0; pointer-events: none;">
+        <!-- Nền nắng vàng chuyển xanh lá chuối non -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#fefce8] via-[#ecfccb] to-[#bbf7d0]"></div>
+        
+        <!-- Quầng nắng ấm & tán xanh -->
+        <div class="sun-orb w-96 h-96 bg-yellow-300/50 -top-16 -right-12"></div>
+        <div class="sun-orb w-[28rem] h-[28rem] bg-lime-300/45 bottom-0 -left-16" style="animation-delay: 3s;"></div>
+        <div class="sun-orb w-72 h-72 bg-emerald-300/35 top-1/3 left-1/4" style="animation-delay: 5s;"></div>
+
+        <!-- Tán lá chuối vẽ bằng SVG ở hai góc dưới -->
+        <svg class="banana-leaf-sway absolute -bottom-8 -left-10 w-64 md:w-96 h-64 md:h-96 opacity-45" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 310C22 180 95 65 265 25C255 125 188 228 45 310H18Z" fill="#65a30d"/>
+            <path d="M25 305C70 215 148 122 258 32" stroke="#d9f99d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M98 185L135 162M138 140L178 118M178 98L216 80M68 235L108 214" stroke="#bef264" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <path d="M5 315C65 255 155 215 290 210C235 275 145 312 20 318L5 315Z" fill="#16a34a" opacity="0.85"/>
+        </svg>
+
+        <svg class="banana-leaf-sway-right absolute -bottom-8 -right-10 w-64 md:w-96 h-64 md:h-96 opacity-45" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M302 310C298 180 225 65 55 25C65 125 132 228 275 310H302Z" fill="#4d7c0f"/>
+            <path d="M295 305C250 215 172 122 62 32" stroke="#d9f99d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M222 185L185 162M182 140L142 118M142 98L104 80M252 235L212 214" stroke="#bef264" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <path d="M315 315C255 255 165 215 30 210C85 275 175 312 300 318L315 315Z" fill="#15803d" opacity="0.85"/>
+        </svg>
+
+        <!-- Container hiệu ứng chuối & lá bay -->
+        <div id="floating-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="main-content" class="relative w-full max-w-4xl transition-all duration-500" style="z-index: 10; pointer-events: auto;">
+        
+        <!-- START SCREEN -->
+        <div id="screen-start" class="glass-panel rounded-3xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition-transform duration-300">
+            <div class="text-6xl md:text-7xl mb-6 drop-shadow-[0_6px_14px_rgba(234,179,8,0.35)]">🍌🌴🌿</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-lime-700 via-emerald-600 to-amber-500 heading-font tracking-tight">
+                Cultural Diversity 5
+            </h1>
+            <p class="text-lg md:text-xl text-lime-900/85 mb-8 font-bold">
+                <span id="total-count" class="font-black text-lime-800 bg-yellow-200/80 px-3 py-1 rounded-lg border border-lime-400/60 shadow-sm"></span> từ vựng mới 🍌
+            </p>
+            <button id="btn-start" class="px-8 py-4 bg-gradient-to-r from-lime-500 via-emerald-500 to-amber-400 hover:from-lime-600 hover:via-emerald-600 hover:to-amber-500 text-white font-black rounded-full text-lg md:text-xl shadow-[0_10px_25px_rgba(101,163,13,0.35)] transition-all cursor-pointer transform hover:-translate-y-1 heading-font tracking-wide">
+                Bắt Đầu 🍌
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-lime-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- PLAYING SCREEN -->
+        <div id="screen-playing" class="glass-panel rounded-3xl p-6 md:p-10 hidden border-t-8 border-t-yellow-400">
+            <!-- Header: Progress & Score -->
+            <div class="flex justify-between items-center mb-4 border-b-2 border-lime-200/80 pb-4">
+                <span id="progress-text" class="text-lime-700 font-black tracking-widest uppercase text-sm md:text-base heading-font">
+                    BUỒNG CHUỐI 1
+                </span>
+                <span id="score-text" class="bg-yellow-100 border-2 border-yellow-400/70 px-4 py-1.5 rounded-full text-amber-800 font-black text-sm md:text-base shadow-sm">
+                    Điểm: 0 🍌
+                </span>
+            </div>
+
+            <!-- Question -->
+            <div class="mb-6 bg-white/75 p-6 rounded-2xl border border-lime-200/90 shadow-inner">
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold leading-relaxed question-text text-lime-950 whitespace-pre-wrap"></h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-8">
+                <!-- Buttons will be injected here by JS -->
+            </div>
+
+            <!-- Explanation & Next Button -->
+            <div id="explanation-container" class="transition-all duration-500 overflow-hidden max-h-0 opacity-0">
+                <div class="bg-gradient-to-r from-yellow-50/95 to-lime-50/95 border-l-4 border-lime-500 rounded-r-xl p-5 md:p-6 mb-6 shadow-md relative overflow-hidden">
+                    <div id="rationale-text" class="hidden text-base md:text-lg">
+                        <span id="rationale-content" class="block text-lime-950 font-semibold"></span>
+                    </div>
+                </div>
+                
+                <button id="btn-next" class="w-full py-4 bg-gradient-to-r from-lime-500 via-emerald-500 to-amber-400 hover:from-lime-600 hover:via-emerald-600 hover:to-amber-500 text-white font-black rounded-2xl text-lg md:text-xl shadow-[0_8px_22px_rgba(101,163,13,0.3)] transition-all flex justify-center items-center gap-2 cursor-pointer transform hover:-translate-y-0.5 heading-font tracking-wide">
+                    Đi Tiếp ➔
+                </button>
+            </div>
+            <div class="mt-6 text-center text-xs md:text-sm text-lime-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="glass-panel rounded-3xl p-8 md:p-10 text-center transform hover:scale-[1.02] transition-transform duration-300 hidden">
+            <div class="text-6xl md:text-7xl mb-6 drop-shadow-[0_6px_14px_rgba(234,179,8,0.4)]">🍌🌿🏆</div>
+            <h1 class="text-3xl md:text-4xl font-black mb-3 bg-clip-text text-transparent bg-gradient-to-r from-lime-700 via-emerald-600 to-amber-500 heading-font tracking-tight">
+                Bảng Tổng Kết
+            </h1>
+            <p id="final-message" class="text-base md:text-lg text-lime-900/85 mb-8 font-bold"></p>
+
+            <!-- Bảng Tổng Kết -->
+            <div class="max-w-md mx-auto bg-white/85 border-2 border-lime-200 rounded-2xl p-6 text-left shadow-lg mb-8 relative overflow-hidden backdrop-blur-md">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-yellow-400 via-lime-500 to-emerald-500"></div>
+                <h3 class="text-xl font-black text-lime-800 mb-5 border-b border-lime-100 pb-3 text-center heading-font">Kết Quả</h3>
+                <ul class="space-y-4 text-lime-900 text-sm md:text-base font-bold">
+                    <li class="flex justify-between items-center border-b border-lime-100 pb-2">
+                        <span class="flex items-center gap-2">🕒 Thời gian:</span> 
+                        <span id="end-time" class="text-lime-700 text-xs md:text-sm font-mono"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-lime-100 pb-2">
+                        <span class="flex items-center gap-2">✅ Chuối chín vàng (đúng lần 1):</span> 
+                        <span id="stat-correct" class="font-black text-emerald-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-lime-100 pb-2">
+                        <span class="flex items-center gap-2">⚠️ Chín tới (đúng lần 2):</span> 
+                        <span id="stat-second" class="font-black text-amber-500 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center pb-1">
+                        <span class="flex items-center gap-2">❌ Còn xanh (sai 2 lần):</span> 
+                        <span id="stat-wrong" class="font-black text-rose-500 text-xl heading-font"></span>
+                    </li>
+                </ul>
+            </div>
+            
+            <button id="btn-restart" class="px-8 py-4 bg-white hover:bg-yellow-50 border-2 border-lime-500 text-lime-800 hover:text-lime-950 font-black rounded-full text-lg transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md heading-font tracking-wide">
+                🔄 Làm lại
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-lime-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database 29 Từ vựng - Chủ đề Cultural Diversity 5
+        const rawVocab = [
+            ["homogeneous", "adj", "/ˌhɒməˈdʒiːniəs/", "đồng nhất", "A homogeneous society may find it harder to accept new cultural ideas from outside."],
+            ["consistent", "adj", "/kənˈsɪstənt/", "nhất quán", "Consistent behavior helps people build trust in multicultural environments."],
+            ["contemporary", "adj", "/kənˈtempərəri/", "đương đại", "Contemporary culture often mixes traditional values with modern lifestyles."],
+            ["conservative", "adj", "/kənˈsɜːvətɪv/", "bảo thủ", "Conservative communities prefer to keep traditional customs and avoid rapid changes."],
+            ["patriotic", "adj", "/ˌpætriˈɒtɪk/", "yêu nước", "Patriotic people show strong respect for their country and cultural identity."],
+            ["nationalistic", "adj", "/ˌnæʃənəˈlɪstɪk/", "mang tính dân tộc chủ nghĩa", "Nationalistic views sometimes create distance between different cultural groups."],
+            ["receptive to", "adj", "/rɪˈseptɪv tuː/", "dễ tiếp nhận", "People who are receptive to new cultures can adapt more easily in foreign environments."],
+            ["sensitive", "adj", "/ˈsensətɪv/", "nhạy cảm", "Sensitive individuals understand cultural differences and avoid offensive behavior."],
+            ["sensible", "adj", "/ˈsensəbl/", "hợp lý", "It is sensible to learn basic customs before visiting another country."],
+            ["respectable", "adj", "/rɪˈspektəbl/", "đáng kính", "A respectable person treats everyone fairly regardless of cultural background."],
+            ["reputable", "adj", "/ˈrepjətəbl/", "có uy tín", "A reputable organization promotes equality and respect in society."],
+            ["honorable", "adj", "/ˈɒnərəbl/", "đáng kính trọng", "Honorable actions earn trust and respect in any culture."],
+            ["harmonious", "adj", "/hɑːˈməʊniəs/", "hài hòa", "A harmonious society allows different cultures to live together peacefully."],
+            ["isolated", "adj", "/ˈaɪsəleɪtɪd/", "cô lập", "Some communities feel isolated when they do not interact with other cultures."],
+            ["detached from", "adj", "/dɪˈtætʃt frɒm/", "tách biệt khỏi", "People who are detached from society may not understand cultural diversity well."],
+            ["secluded", "adj", "/sɪˈkluːdɪd/", "biệt lập", "Secluded communities often maintain strong traditional values over time."],
+            ["reserved", "adj", "/rɪˈzɜːvd/", "kín đáo", "Reserved people may not express their opinions openly in multicultural discussions."],
+            ["expressive", "adj", "/ɪkˈspresɪv/", "biểu cảm", "Expressive individuals share their ideas and feelings clearly with others."],
+            ["demonstrative", "adj", "/dɪˈmɒnstrətɪv/", "thể hiện rõ", "Demonstrative behavior helps people show care and respect in communication."],
+            ["observant", "adj", "/əbˈzɜːvənt/", "tinh ý", "Observant people notice cultural differences and respond appropriately."],
+            ["attentive", "adj", "/əˈtentɪv/", "chú ý", "Attentive listeners understand others better in cross-cultural conversations."],
+            ["perceptive", "adj", "/pəˈseptɪv/", "tinh tế", "Perceptive individuals understand hidden meanings in cultural communication."],
+            ["flexible", "adj", "/ˈfleksəbl/", "linh hoạt", "Flexible people adjust their behavior to fit different cultural situations."],
+            ["adaptable", "adj", "/əˈdæptəbl/", "dễ thích nghi", "Adaptable individuals feel comfortable in new cultural environments."],
+            ["versatile", "adj", "/ˈvɜːsətaɪl/", "đa năng", "Versatile skills help people succeed in multicultural workplaces."],
+            ["faith-based", "adj", "/ˈfeɪθ beɪst/", "dựa trên đức tin", "Faith-based traditions influence daily life in many communities."],
+            ["spiritual", "adj", "/ˈspɪrɪtʃuəl/", "thuộc tâm linh", "Spiritual beliefs guide people's values and cultural practices."],
+            ["be associated with", "adj", "/bi əˈsəʊsieɪtɪd wɪð/", "gắn liền với", "Certain customs are associated with specific cultural identities."],
+            ["acknowledged", "adj", "/əkˈnɒlɪdʒd/", "được công nhận", "Cultural diversity is widely acknowledged as an important part of modern society."]
+        ];
+
+        document.getElementById('total-count').innerText = rawVocab.length;
+
+        // Sinh Quiz Động và Xáo trộn
+        const quizData = rawVocab.map((item, index) => {
+            const word = item[0];
+            const type = item[1];
+            const ipa = item[2];
+            const meaning = item[3];
+            const example = item[4];
+
+            let wrongMeanings = [];
+            
+            // Random 3 đáp án nhiễu khác nghĩa đúng và không trùng nhau
+            while (wrongMeanings.length < 3) {
+                const randomItem = rawVocab[Math.floor(Math.random() * rawVocab.length)];
+                if (randomItem[3] !== meaning && !wrongMeanings.includes(randomItem[3])) {
+                    wrongMeanings.push(randomItem[3]);
+                }
+            }
+            
+            const options = [
+                { text: meaning, isCorrect: true },
+                { text: wrongMeanings[0], isCorrect: false },
+                { text: wrongMeanings[1], isCorrect: false },
+                { text: wrongMeanings[2], isCorrect: false }
+            ];
+
+            return {
+                questionNumber: index + 1,
+                word: word,
+                question: `Nghĩa của từ/cụm từ **${word}** là gì?`,
+                answerOptions: options,
+                rationale: `
+                    <div class="flex items-center flex-wrap gap-2 md:gap-3 mb-2 md:mb-3">
+                        <span class="text-2xl md:text-3xl font-black text-lime-800 heading-font">${word}</span>
+                        <span class="bg-yellow-200/90 border border-yellow-400 px-2.5 py-0.5 rounded-md text-amber-900 font-bold text-sm md:text-base shadow-sm">${type}</span>
+                        <span class="text-emerald-700 tracking-wide font-bold text-base md:text-lg">${ipa}</span>
+                        <button onclick="speakWord('${word.replace(/'/g, "\\'")}')" class="p-2 bg-lime-500 hover:bg-lime-600 text-white rounded-full transition-colors flex items-center justify-center w-9 h-9 md:w-10 md:h-10 shadow-md cursor-pointer" title="Nghe phát âm">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="text-lime-950 font-semibold text-base md:text-lg leading-relaxed mt-3 border-t border-lime-200 pt-3">
+                        <span class="text-amber-500 text-xl">🍌</span> <span class="font-medium italic text-lime-900">${example}</span>
+                    </div>`
+            };
+        });
+
+        // Tạo hiệu ứng chuối & lá nhiệt đới bay lơ lửng
+        function createFloatingItems() {
+            const container = document.getElementById('floating-container');
+            const icons = ['🍌', '🌿', '🍃', '🌴', '☀️', '✨'];
+
+            for (let i = 0; i < 26; i++) {
+                const item = document.createElement('div');
+                item.className = 'floating-item';
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.left = `${Math.random() * 100}%`;
+                item.style.animationDuration = `${Math.random() * 14 + 10}s`;
+                item.style.animationDelay = `${Math.random() * 16}s`;
+                item.style.fontSize = `${Math.random() * 1.1 + 1.5}rem`;
+                container.appendChild(item);
+            }
+        }
+
+        // Biến trạng thái
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctSecondTry = 0;
+        let failedQuestions = 0;
+        let attempts = 0; 
+        let hasAnswered = false;
+        let currentShuffledOptions = []; 
+
+        // DOM Elements
+        const screenStart = document.getElementById('screen-start');
+        const screenPlaying = document.getElementById('screen-playing');
+        const screenEnd = document.getElementById('screen-end');
+        
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationContainer = document.getElementById('explanation-container');
+        
+        const rationaleText = document.getElementById('rationale-text');
+        const rationaleContent = document.getElementById('rationale-content');
+        const btnNext = document.getElementById('btn-next');
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function formatMarkdownBold(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctSecondTry = 0;
+            failedQuestions = 0;
+            hasAnswered = false;
+            
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenPlaying.classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            attempts = 0;
+            
+            const currentQ = quizData[currentQuestionIndex];
+            
+            progressText.innerText = `BUỒNG CHUỐI ${currentQuestionIndex + 1} / ${quizData.length}`;
+            scoreText.innerText = `Điểm: ${score} 🍌`;
+            
+            questionText.innerHTML = formatMarkdownBold(currentQ.question);
+            
+            currentShuffledOptions = shuffleArray(currentQ.answerOptions);
+            
+            optionsContainer.innerHTML = '';
+            currentShuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-white/90 border-lime-200 hover:bg-yellow-50 hover:border-lime-500 hover:shadow-[0_6px_16px_rgba(132,204,22,0.18)] text-lime-950 cursor-pointer shadow-sm font-bold";
+                btn.innerText = option.text;
+                btn.onclick = () => handleAnswer(index, option.isCorrect);
+                optionsContainer.appendChild(btn);
+            });
+
+            explanationContainer.classList.remove('max-h-[800px]', 'opacity-100');
+            explanationContainer.classList.add('max-h-0', 'opacity-0');
+            rationaleText.className = "hidden"; 
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                btnNext.innerText = 'Đi Tiếp ➔';
+            } else {
+                btnNext.innerText = 'Thu Hoạch Xong 🍌';
+            }
+        }
+
+        function handleAnswer(selectedIndex, isCorrect) {
+            if (hasAnswered) return;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const buttons = optionsContainer.children;
+            const btn = buttons[selectedIndex];
+
+            if (isCorrect) {
+                hasAnswered = true;
+                if (attempts === 0) {
+                    score++; 
+                    scoreText.innerText = `Điểm: ${score} 🍌`;
+                } else if (attempts === 1) {
+                    correctSecondTry++; 
+                }
+                
+                // Đáp án đúng: Xanh lá tươi rực rỡ
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-100 border-emerald-500 text-emerald-900 shadow-[0_6px_18px_rgba(16,185,129,0.28)] font-black";
+                
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i !== selectedIndex && !buttons[i].classList.contains('bg-rose-100')) {
+                        buttons[i].className += " opacity-45 cursor-not-allowed";
+                    }
+                }
+                
+                speakWord(currentQ.word);
+                showRationale(currentQ);
+            } else {
+                attempts++;
+                
+                // Đáp án sai: Đỏ nhạt + rung lắc
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-rose-100 border-rose-400 text-rose-800 animate-shake";
+                btn.disabled = true; 
+                
+                setTimeout(() => {
+                    btn.classList.remove('animate-shake');
+                }, 400);
+
+                if (attempts >= 2) {
+                    hasAnswered = true;
+                    failedQuestions++; 
+                    
+                    for (let i = 0; i < buttons.length; i++) {
+                        buttons[i].disabled = true;
+                        if (currentShuffledOptions[i].isCorrect) {
+                            buttons[i].className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-100 border-emerald-500 text-emerald-900 shadow-[0_6px_18px_rgba(16,185,129,0.28)] font-black";
+                        } else if (!buttons[i].classList.contains('bg-rose-100')) {
+                            buttons[i].className += " opacity-45 cursor-not-allowed";
+                        }
+                    }
+                    speakWord(currentQ.word);
+                    showRationale(currentQ);
+                }
+            }
+        }
+
+        function showRationale(currentQ) {
+            rationaleContent.innerHTML = currentQ.rationale;
+            rationaleText.className = "block text-base md:text-lg";
+            
+            explanationContainer.classList.remove('max-h-0', 'opacity-0');
+            explanationContainer.classList.add('max-h-[800px]', 'opacity-100');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            screenPlaying.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+            
+            const finalMessage = document.getElementById('final-message');
+            if (score >= quizData.length * 0.9) {
+                finalMessage.innerText = "Mùa màng bội thu! Học, Học nữa, Học mãi! 🍌✨";
+            } else if (score >= quizData.length * 0.5) {
+                finalMessage.innerText = "Học, Học nữa, Học mãi! 🌿";
+            } else {
+                finalMessage.innerText = "Vườn chuối cần chăm tưới thêm chút nữa. Hãy thử lại để thu hoạch trọn vẹn nhé! 🌴";
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('vi-VN');
+            
+            document.getElementById('end-time').innerText = `${timeString}, ${dateString}`;
+            document.getElementById('stat-correct').innerText = `${score}`;
+            document.getElementById('stat-second').innerText = `${correctSecondTry}`;
+            document.getElementById('stat-wrong').innerText = `${failedQuestions}`;
+        }
+
+        // Phát âm giọng Anh-Úc (en-AU)
+        let availableVoices = [];
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                availableVoices = window.speechSynthesis.getVoices();
+            };
+        }
+
+        window.speakWord = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const auVoices = availableVoices.filter(v => v.lang.startsWith('en-AU'));
+                if (auVoices.length > 0) {
+                    const preferredVoice = auVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || auVoices[0];
+                    utterance.voice = preferredVoice;
+                } else {
+                    const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+                    if (englishVoices.length > 0) {
+                        utterance.voice = englishVoices[0];
+                    }
+                }
+                
+                utterance.lang = 'en-AU';
+                utterance.rate = 0.85; 
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                try { window.speechSynthesis.speak(utterance); } catch (e) {}
+            }
+        };
+
+        function initApp() {
+            createFloatingItems();
+            document.getElementById('btn-start').addEventListener('click', startGame);
+            document.getElementById('btn-restart').addEventListener('click', startGame);
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    if (!screenPlaying.classList.contains('hidden') && hasAnswered) {
+                        event.preventDefault(); 
+                        nextQuestion();
+                    } else if (!screenStart.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    } else if (!screenEnd.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    }
+                }
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
