@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocab - Cam 19 R P2 (Y Tế)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Typography */
+        h1, h2, h3, .heading-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-color: #f0f9ff; /* Nền xanh y tế dịu mát */
+        }
+
+        /* Lưới nền bệnh viện / phòng khám hiện đại */
+        .medical-grid {
+            background-image:
+                linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Hiệu ứng nhịp tim ECG chạy ngang */
+        @keyframes ecg-scroll {
+            0% { stroke-dashoffset: 1200; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .ecg-line {
+            stroke-dasharray: 1200;
+            animation: ecg-scroll 7s linear infinite;
+        }
+
+        /* Hiệu ứng hào quang y tế nhẹ nhàng */
+        @keyframes pulse-orb {
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+        .medical-orb {
+            animation: pulse-orb 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Biểu tượng y tế bay lơ lửng */
+        @keyframes medical-float {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(-10deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            50% {
+                transform: translateY(48vh) translateX(26px) rotate(12deg) scale(1);
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-12vh) translateX(-18px) rotate(-8deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+        .medical-item {
+            position: absolute;
+            top: 0;
+            animation: medical-float linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 8px rgba(13, 148, 136, 0.2));
+        }
+
+        /* Hiệu ứng rung lắc khi chọn sai */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Khung kính mờ chủ đề Y Tế */
+        .medical-panel {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 253, 250, 0.92) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(20, 184, 166, 0.28);
+            box-shadow:
+                0 24px 50px -12px rgba(15, 118, 110, 0.16),
+                0 0 30px rgba(56, 189, 248, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        /* Highlight từ khóa câu hỏi */
+        .question-text strong {
+            color: #0f766e; /* teal-700 */
+            font-weight: 800;
+            font-size: 1.15em;
+            background: linear-gradient(120deg, rgba(153, 246, 228, 0.5) 0%, rgba(186, 230, 253, 0.65) 100%);
+            border-bottom: 2.5px solid #0d9488;
+            padding: 2px 10px;
+            border-radius: 8px;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e0f2fe; }
+        ::-webkit-scrollbar-thumb { background: #14b8a6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0d9488; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen relative flex items-center justify-center p-4">
+
+    <!-- Background Layer: Không Gian Y Tế Hiện Đại -->
+    <div id="background-layer" class="fixed inset-0 overflow-hidden" style="z-index: 0; pointer-events: none;">
+        <!-- Nền gradient xanh băng - trắng - xanh ngọc y khoa -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#f0f9ff] via-[#e0f2fe] via-55% to-[#ccfbf1]"></div>
+        <!-- Lưới y khoa tinh tế -->
+        <div class="absolute inset-0 medical-grid"></div>
+
+        <!-- Ánh sáng dịu góc màn hình -->
+        <div class="medical-orb absolute -top-12 -right-12 w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-sky-200 via-teal-200 to-cyan-300 blur-3xl"></div>
+        <div class="medical-orb absolute -bottom-16 -left-16 w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-teal-200 via-emerald-100 to-sky-200 blur-3xl" style="animation-delay: 2.5s;"></div>
+
+        <!-- Sóng điện tâm đồ ECG chạy ngang nền -->
+        <svg class="absolute bottom-8 left-0 w-full h-32 md:h-40 opacity-35" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+            <path
+                class="ecg-line"
+                fill="none"
+                stroke="#0d9488"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M0,75 L150,75 L175,75 L190,45 L208,112 L226,20 L244,98 L260,75 L430,75 L455,75 L470,48 L488,110 L506,22 L524,95 L540,75 L720,75 L745,75 L760,46 L778,112 L796,20 L814,96 L830,75 L1010,75 L1035,75 L1050,48 L1068,110 L1086,22 L1104,96 L1120,75 L1200,75"
+            />
+        </svg>
+
+        <!-- Container biểu tượng y tế bay nhẹ -->
+        <div id="medical-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="main-content" class="relative w-full max-w-4xl transition-all duration-500" style="z-index: 10; pointer-events: auto;">
+
+        <!-- START SCREEN -->
+        <div id="screen-start" class="medical-panel rounded-3xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition-transform duration-300 border-t-8 border-t-teal-500">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-sm">🩺🏥💊</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-5 bg-clip-text text-transparent bg-gradient-to-r from-teal-700 via-sky-600 to-emerald-600 heading-font">
+                Cam 19 - Reading P2
+            </h1>
+            <p class="text-lg md:text-xl text-teal-900/90 mb-8 font-bold">
+                <span id="total-count" class="font-black text-teal-800 bg-teal-100/90 px-3 py-1 rounded-lg border border-teal-400/60 shadow-sm"></span> Từ Vựng Mới 🩺
+            </p>
+            <button id="btn-start" class="px-9 py-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 hover:from-teal-500 hover:via-cyan-500 hover:to-sky-500 text-white font-black rounded-full text-lg md:text-xl shadow-[0_10px_25px_rgba(13,148,136,0.35)] transition-all cursor-pointer transform hover:-translate-y-1 heading-font tracking-wide">
+                Bắt Đầu 🩺
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-teal-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- PLAYING SCREEN -->
+        <div id="screen-playing" class="medical-panel rounded-3xl p-6 md:p-10 hidden border-t-8 border-t-teal-500">
+            <!-- Header: Progress & Score -->
+            <div class="flex justify-between items-center mb-5 border-b border-teal-400/30 pb-4">
+                <span id="progress-text" class="text-teal-700 font-extrabold tracking-widest uppercase text-sm md:text-base heading-font">
+                    HỒ SƠ 1
+                </span>
+                <span id="score-text" class="bg-teal-50 border border-teal-400/60 px-4 py-1.5 rounded-full text-teal-900 font-extrabold text-sm md:text-base shadow-sm">
+                    Sức khỏe: 0 🩺
+                </span>
+            </div>
+
+            <!-- Question -->
+            <div class="mb-6 bg-white/85 p-6 rounded-2xl border border-sky-200/80 shadow-inner">
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold leading-relaxed question-text text-slate-900 whitespace-pre-wrap"></h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-8">
+                <!-- Buttons will be injected here by JS -->
+            </div>
+
+            <!-- Explanation & Next Button -->
+            <div id="explanation-container" class="transition-all duration-500 overflow-hidden max-h-0 opacity-0">
+                <div class="bg-sky-50/95 border-l-8 border-teal-500 rounded-r-2xl p-5 md:p-6 mb-6 shadow-md relative overflow-hidden">
+                    <div id="rationale-text" class="hidden text-base md:text-lg">
+                        <span id="rationale-content" class="block text-slate-800 font-semibold"></span>
+                    </div>
+                </div>
+
+                <button id="btn-next" class="w-full py-4 bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 hover:from-teal-500 hover:via-cyan-500 hover:to-sky-500 text-white font-black rounded-2xl text-lg md:text-xl shadow-[0_8px_20px_rgba(13,148,136,0.3)] transition-all flex justify-center items-center gap-2 cursor-pointer transform hover:-translate-y-0.5 heading-font tracking-wide">
+                    Tiếp Theo
+                </button>
+            </div>
+            <div class="mt-6 text-center text-xs md:text-sm text-teal-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="medical-panel rounded-3xl p-8 md:p-10 text-center transform hover:scale-[1.02] transition-transform duration-300 hidden border-t-8 border-t-teal-500">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-sm">🩺🏆❤️‍🩹</div>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-teal-700 via-sky-600 to-emerald-600 heading-font tracking-tight">
+                Bảng Tổng Kết
+            </h1>
+            <p id="final-message" class="text-base md:text-lg text-teal-900/90 mb-8 font-bold"></p>
+
+            <!-- Bảng Tổng Kết -->
+            <div class="max-w-md mx-auto bg-white/90 border-2 border-teal-200 rounded-2xl p-6 text-left shadow-lg mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-teal-500 via-cyan-500 to-sky-500"></div>
+                <h3 class="text-xl font-extrabold text-teal-900 mb-5 border-b border-teal-100 pb-3 text-center heading-font">Kết Quả</h3>
+                <ul class="space-y-4 text-slate-800 text-sm md:text-base font-bold">
+                    <li class="flex justify-between items-center border-b border-teal-50 pb-2">
+                        <span class="flex items-center gap-2">🕒 Thời gian khám:</span>
+                        <span id="end-time" class="text-teal-700 text-xs md:text-sm font-mono"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-teal-50 pb-2">
+                        <span class="flex items-center gap-2">✅ Chẩn đoán chuẩn (lần 1):</span>
+                        <span id="stat-correct" class="font-black text-emerald-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-teal-50 pb-2">
+                        <span class="flex items-center gap-2">⚠️ Tái khám đúng (lần 2):</span>
+                        <span id="stat-second" class="font-black text-amber-600 text-xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center pb-1">
+                        <span class="flex items-center gap-2">❌ Cần theo dõi thêm (sai 2 lần):</span>
+                        <span id="stat-wrong" class="font-black text-rose-600 text-xl heading-font"></span>
+                    </li>
+                </ul>
+            </div>
+
+            <button id="btn-restart" class="px-9 py-4 bg-white/90 hover:bg-teal-50 border-2 border-teal-500 text-teal-800 hover:text-teal-950 font-black rounded-full text-lg transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md heading-font tracking-wide">
+                🔄 Làm Lại
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-teal-900/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database 35 Từ/Cụm từ vựng - Cam 19 - Reading - Passage 2
+        // Định dạng: [word, pos, ipa, enMeaning, viMeaning, example]
+        const rawVocab = [
+            ["be attuned to", "phrase", "/əˈtjuːnd tə/", "To be sensitive to or aware of something", "Nhạy bén, nhạy cảm với", "Effective teachers need to be attuned to their students’ emotional needs."],
+            ["evolutionary", "adj.", "/ˌiːvəˈluːʃənəri/", "Relating to the gradual development of living organisms", "Thuộc về sự tiến hóa", "Fear plays an important role in human evolutionary development."],
+            ["navigate", "v.", "/ˈnævɪɡeɪt/", "To find a way through a place or deal with a difficult situation", "Định hướng, tìm đường, xoay xở", "Young adults must learn to navigate the challenges of modern life."],
+            ["alter", "v.", "/ˈɔːltə/", "To change something", "Thay đổi", "Stress can alter the way our brains process information."],
+            ["gland", "n.", "/ɡlænd/", "An organ that produces and releases substances such as hormones", "Tuyến trong cơ thể", "The thyroid gland helps regulate metabolism."],
+            ["fight or flight", "phrase", "/ˌfaɪt ə ˈflaɪt/", "An automatic response that prepares the body to confront or escape danger", "Phản ứng chiến đấu hoặc bỏ chạy", "Sudden danger can trigger the fight-or-flight response."],
+            ["a multitude of", "phrase", "/ə ˈmʌltɪtjuːd əv/", "A very large number of something", "Vô số, rất nhiều", "Social media can cause a multitude of psychological problems."],
+            ["cardiovascular", "adj.", "/ˌkɑːdiəʊˈvæskjələ/", "Relating to the heart and blood vessels", "Thuộc về tim mạch", "Regular exercise can reduce the risk of cardiovascular disease."],
+            ["designate", "v.", "/ˈdezɪɡneɪt/", "To officially identify or assign something a particular status or purpose", "Chính thức xác định, chỉ định", "Authorities may designate certain areas as quiet zones."],
+            ["underestimate", "v.", "/ˌʌndərˈestɪmeɪt/", "To consider something less important, serious or difficult than it really is", "Đánh giá thấp", "People often underestimate the negative effects of sleep deprivation."],
+            ["excessive", "adj.", "/ɪkˈsesɪv/", "Greater than what is reasonable or necessary", "Quá mức", "Excessive exposure to noise can damage our hearing."],
+            ["acoustic", "adj.", "/əˈkuːstɪk/", "Relating to sound or the way sound travels", "Thuộc về âm thanh, âm học", "Schools should improve the acoustic conditions of classrooms."],
+            ["widespread", "adj.", "/ˈwaɪdspred/", "Existing or happening in many places or among many people", "Phổ biến, trên diện rộng", "Stress is a widespread problem among university students."],
+            ["muffle", "v.", "/ˈmʌfəl/", "To make a sound quieter or less clear", "Làm giảm, làm dịu âm thanh", "Thick curtains can help muffle noise from outside."],
+            ["legislation", "n.", "/ˌledʒɪsˈleɪʃən/", "A law or a set of laws made by a government", "Pháp luật, các quy định pháp lý", "Governments should introduce stricter legislation to control noise pollution."],
+            ["flotation tank", "n.", "/fləʊˈteɪʃən tæŋk/", "A tank containing salt water in which people float to relax with minimal sensory stimulation", "Bể nổi trị liệu", "Some people use a flotation tank to reduce stress and relax."],
+            ["perception", "n.", "/pəˈsepʃən/", "The way someone understands or experiences something through their senses or mind", "Tri giác, sự nhận thức", "Our emotions can influence our perception of reality."],
+            ["subtle", "adj.", "/ˈsʌtəl/", "Not obvious and therefore difficult to notice", "Tinh tế, khó nhận thấy", "Teachers should pay attention to subtle changes in students’ behaviour."],
+            ["benign", "adj.", "/bɪˈnaɪn/", "Not harmful or dangerous", "Lành tính, vô hại", "Most of these side effects are relatively benign."],
+            ["detract from", "phr.v.", "/dɪˈtrækt frəm/", "To reduce the value, quality or attractiveness of something", "Làm giảm giá trị, chất lượng hoặc lợi ích", "Minor technical problems should not detract from the overall quality of the presentation."],
+            ["stimulus", "n.", "/ˈstɪmjələs/", "Something that causes a physical or psychological response", "Tác nhân kích thích", "A sudden sound can act as a stimulus that triggers fear."],
+            ["meditative", "adj.", "/ˈmedɪtətɪv/", "Involving deep, calm and focused thought", "Thuộc về trạng thái thiền định", "Listening to gentle music can help people enter a meditative state."],
+            ["therapeutic", "adj.", "/ˌθerəˈpjuːtɪk/", "Helping someone recover from physical or psychological problems", "Có tác dụng trị liệu", "Spending time in nature can have therapeutic effects."],
+            ["recruit", "v.", "/rɪˈkruːt/", "To find and persuade people to join an organisation, activity or study", "Tuyển dụng, tuyển người tham gia", "The researchers aim to recruit 100 participants for their study."],
+            ["prior to", "prep.", "/ˈpraɪə tə/", "Before a particular time or event", "Trước, trước khi", "Participants must provide informed consent prior to data collection."],
+            ["sensory deprivation", "n.", "/ˈsensəri ˌdeprɪˈveɪʃən/", "The reduction or removal of stimulation received through the senses", "Sự thiếu hụt kích thích giác quan", "Researchers investigate how sensory deprivation affects brain activity."],
+            ["recline", "v.", "/rɪˈklaɪn/", "To lean or lie back in a relaxed position", "Ngả người ra sau", "Passengers can recline their seats for greater comfort."],
+            ["advocate", "n.", "/ˈædvəkət/", "A person who publicly supports a particular idea or practice", "Người ủng hộ, người cổ vũ", "She is a strong advocate of learner-centred education."],
+            ["volition", "n.", "/vəˈlɪʃən/", "The ability or act of making one's own decisions freely", "Ý chí, sự tự nguyện", "Participants should join the study of their own volition."],
+            ["intentionality", "n.", "/ɪnˌtenʃəˈnæləti/", "The quality of acting with a conscious purpose or intention", "Tính chủ ý, tính có chủ đích", "Effective teaching requires reflection and intentionality."],
+            ["distressing", "adj.", "/dɪˈstresɪŋ/", "Causing emotional suffering, anxiety or unhappiness", "Gây đau khổ, bất an", "Losing a loved one can be a deeply distressing experience."],
+            ["concede", "v.", "/kənˈsiːd/", "To admit that something is true, often reluctantly", "Thừa nhận, miễn cưỡng công nhận", "Critics may concede that technology offers certain educational benefits."],
+            ["heightened", "adj.", "/ˈhaɪtənd/", "More intense or greater than usual", "Gia tăng, cao độ", "Constant pressure can lead to a heightened state of anxiety."],
+            ["attainable", "adj.", "/əˈteɪnəbəl/", "Possible to achieve or obtain", "Có thể đạt được", "Teachers should encourage students to set realistic and attainable goals."],
+            ["adequate", "adj.", "/ˈædɪkwət/", "Sufficient or suitable for a particular purpose", "Đầy đủ, phù hợp", "Researchers need to collect adequate evidence to support their conclusions."]
+        ];
+
+        document.getElementById('total-count').innerText = rawVocab.length;
+
+        // Sinh Quiz Động và Xáo trộn
+        const quizData = rawVocab.map((item, index) => {
+            const word = item[0];
+            const type = item[1];
+            const ipa = item[2];
+            const enMeaning = item[3];
+            const viMeaning = item[4];
+            const example = item[5];
+
+            let wrongMeanings = [];
+
+            // Random 3 đáp án nhiễu khác nghĩa đúng và không trùng nhau
+            while (wrongMeanings.length < 3) {
+                const randomItem = rawVocab[Math.floor(Math.random() * rawVocab.length)];
+                if (randomItem[4] !== viMeaning && !wrongMeanings.includes(randomItem[4])) {
+                    wrongMeanings.push(randomItem[4]);
+                }
+            }
+
+            const options = [
+                { text: viMeaning, isCorrect: true },
+                { text: wrongMeanings[0], isCorrect: false },
+                { text: wrongMeanings[1], isCorrect: false },
+                { text: wrongMeanings[2], isCorrect: false }
+            ];
+
+            return {
+                questionNumber: index + 1,
+                word: word,
+                question: `Nghĩa của từ/cụm từ **${word}** là gì?`,
+                answerOptions: options,
+                rationale: `
+                    <div class="flex items-center flex-wrap gap-2 md:gap-3 mb-2 md:mb-3">
+                        <span class="text-2xl md:text-3xl font-extrabold text-teal-800 heading-font">${word}</span>
+                        <span class="bg-sky-100 border border-sky-400/70 px-2.5 py-0.5 rounded-md text-sky-800 font-bold text-sm md:text-base shadow-sm">${type}</span>
+                        <span class="text-teal-700 tracking-wide font-bold text-base md:text-lg">${ipa}</span>
+                        <button onclick="speakWord('${word.replace(/'/g, "\\'")}')" class="p-2 bg-teal-600 hover:bg-teal-500 text-white rounded-full transition-colors flex items-center justify-center w-9 h-9 md:w-10 md:h-10 shadow-md cursor-pointer" title="Nghe phát âm">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="text-sky-900 font-semibold text-sm md:text-base leading-relaxed mt-2 bg-white/80 px-3.5 py-2 rounded-xl border border-sky-200">
+                        <span class="text-teal-600 font-extrabold">EN:</span> <span class="font-medium">${enMeaning}</span>
+                    </div>
+                    <div class="text-slate-800 font-semibold text-base md:text-lg leading-relaxed mt-3 border-t border-teal-200/80 pt-3">
+                        <span class="text-teal-600 text-xl">🩺</span> <span class="font-medium italic text-slate-700">${example}</span>
+                    </div>`
+            };
+        });
+
+        // Tạo hiệu ứng biểu tượng y tế bay nhẹ nhàng
+        function createMedicalScene() {
+            const container = document.getElementById('medical-container');
+            const medicalIcons = ['🩺', '💊', '🧬', '❤️‍🩹', '🏥', '🧪', '✚', '🩹'];
+            for (let i = 0; i < 22; i++) {
+                const item = document.createElement('div');
+                item.className = 'medical-item select-none';
+                item.innerText = medicalIcons[Math.floor(Math.random() * medicalIcons.length)];
+                item.style.left = `${Math.random() * 94 + 3}%`;
+                item.style.animationDuration = `${Math.random() * 12 + 12}s`;
+                item.style.animationDelay = `${-Math.random() * 20}s`;
+                item.style.fontSize = `${Math.random() * 0.9 + 1.25}rem`;
+                if (item.innerText === '✚') {
+                    item.style.color = '#0d9488';
+                    item.style.fontWeight = '900';
+                }
+                container.appendChild(item);
+            }
+        }
+
+        // Biến trạng thái
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctSecondTry = 0;
+        let failedQuestions = 0;
+        let attempts = 0;
+        let hasAnswered = false;
+        let currentShuffledOptions = [];
+
+        // DOM Elements
+        const screenStart = document.getElementById('screen-start');
+        const screenPlaying = document.getElementById('screen-playing');
+        const screenEnd = document.getElementById('screen-end');
+
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationContainer = document.getElementById('explanation-container');
+
+        const rationaleText = document.getElementById('rationale-text');
+        const rationaleContent = document.getElementById('rationale-content');
+        const btnNext = document.getElementById('btn-next');
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function formatMarkdownBold(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctSecondTry = 0;
+            failedQuestions = 0;
+            hasAnswered = false;
+
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenPlaying.classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            attempts = 0;
+
+            const currentQ = quizData[currentQuestionIndex];
+
+            progressText.innerText = `HỒ SƠ ${currentQuestionIndex + 1} / ${quizData.length}`;
+            scoreText.innerText = `Sức khỏe: ${score} 🩺`;
+
+            questionText.innerHTML = formatMarkdownBold(currentQ.question);
+
+            currentShuffledOptions = shuffleArray(currentQ.answerOptions);
+
+            optionsContainer.innerHTML = '';
+            currentShuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-white/90 border-sky-200 hover:bg-teal-50/90 hover:border-teal-500 hover:shadow-[0_6px_16px_rgba(13,148,136,0.16)] text-slate-800 cursor-pointer shadow-sm font-bold";
+                btn.innerText = option.text;
+                btn.onclick = () => handleAnswer(index, option.isCorrect);
+                optionsContainer.appendChild(btn);
+            });
+
+            explanationContainer.classList.remove('max-h-[800px]', 'opacity-100');
+            explanationContainer.classList.add('max-h-0', 'opacity-0');
+            rationaleText.className = "hidden";
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                btnNext.innerText = 'Tiếp Theo';
+            } else {
+                btnNext.innerText = 'Xem Phiếu Tổng Kết 🩺';
+            }
+        }
+
+        function handleAnswer(selectedIndex, isCorrect) {
+            if (hasAnswered) return;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const buttons = optionsContainer.children;
+            const btn = buttons[selectedIndex];
+
+            if (isCorrect) {
+                hasAnswered = true;
+                if (attempts === 0) {
+                    score++;
+                    scoreText.innerText = `Sức khỏe: ${score} 🩺`;
+                } else if (attempts === 1) {
+                    correctSecondTry++;
+                }
+
+                // Đáp án đúng: Xanh ngọc y khoa nổi bật
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-100 border-emerald-500 text-emerald-900 shadow-[0_6px_18px_rgba(16,185,129,0.25)] font-black";
+
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i !== selectedIndex && !buttons[i].classList.contains('bg-rose-100')) {
+                        buttons[i].className += " opacity-45 cursor-not-allowed";
+                    }
+                }
+
+                speakWord(currentQ.word);
+                showRationale(currentQ);
+            } else {
+                attempts++;
+
+                // Đáp án sai: Đỏ hồng nhẹ + rung lắc
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-rose-100 border-rose-400 text-rose-800 animate-shake";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.classList.remove('animate-shake');
+                }, 400);
+
+                if (attempts >= 2) {
+                    hasAnswered = true;
+                    failedQuestions++;
+
+                    for (let i = 0; i < buttons.length; i++) {
+                        buttons[i].disabled = true;
+                        if (currentShuffledOptions[i].isCorrect) {
+                            buttons[i].className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-100 border-emerald-500 text-emerald-900 shadow-[0_6px_18px_rgba(16,185,129,0.25)] font-black";
+                        } else if (!buttons[i].classList.contains('bg-rose-100')) {
+                            buttons[i].className += " opacity-45 cursor-not-allowed";
+                        }
+                    }
+                    speakWord(currentQ.word);
+                    showRationale(currentQ);
+                }
+            }
+        }
+
+        function showRationale(currentQ) {
+            rationaleContent.innerHTML = currentQ.rationale;
+            rationaleText.className = "block text-base md:text-lg";
+
+            explanationContainer.classList.remove('max-h-0', 'opacity-0');
+            explanationContainer.classList.add('max-h-[800px]', 'opacity-100');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            screenPlaying.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+
+            const finalMessage = document.getElementById('final-message');
+            if (score >= quizData.length * 0.9) {
+                finalMessage.innerText = "Xuất sắc! 🩺✨";
+            } else if (score >= quizData.length * 0.5) {
+                finalMessage.innerText = "Chỉ số rất ổn! Ôn tập thêm một chút để đạt thể trạng hoàn hảo nhé! 💊";
+            } else {
+                finalMessage.innerText = "Cần kê thêm đơn ôn tập! Hãy thử khám lại lần nữa nhé! 🏥";
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('vi-VN');
+
+            document.getElementById('end-time').innerText = `${timeString}, ${dateString}`;
+            document.getElementById('stat-correct').innerText = `${score}`;
+            document.getElementById('stat-second').innerText = `${correctSecondTry}`;
+            document.getElementById('stat-wrong').innerText = `${failedQuestions}`;
+        }
+
+        // Phát âm giọng Anh-Anh (en-GB) phù hợp IPA (BrE) trong bảng từ vựng
+        let availableVoices = [];
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                availableVoices = window.speechSynthesis.getVoices();
+            };
+        }
+
+        window.speakWord = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+
+                const gbVoices = availableVoices.filter(v => v.lang.startsWith('en-GB'));
+                if (gbVoices.length > 0) {
+                    const preferredVoice = gbVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || gbVoices[0];
+                    utterance.voice = preferredVoice;
+                } else {
+                    const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+                    if (englishVoices.length > 0) {
+                        utterance.voice = englishVoices[0];
+                    }
+                }
+
+                utterance.lang = 'en-GB';
+                utterance.rate = 0.85;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                try { window.speechSynthesis.speak(utterance); } catch (e) {}
+            }
+        };
+
+        function initApp() {
+            createMedicalScene();
+            document.getElementById('btn-start').addEventListener('click', startGame);
+            document.getElementById('btn-restart').addEventListener('click', startGame);
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    if (!screenPlaying.classList.contains('hidden') && hasAnswered) {
+                        event.preventDefault();
+                        nextQuestion();
+                    } else if (!screenStart.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    } else if (!screenEnd.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    }
+                }
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
