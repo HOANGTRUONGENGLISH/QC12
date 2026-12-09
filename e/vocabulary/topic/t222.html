@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocab - Cultural Diversity 6</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts cho chủ đề Lớp Học bảng xanh phấn trắng -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Typography */
+        h1, h2, h3, .heading-font {
+            font-family: 'Patrick Hand', cursive;
+            letter-spacing: 0.02em;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-color: #163024; /* Nền bảng xanh lớp học */
+        }
+
+        /* Hiệu ứng đồ dùng học tập bay lơ lửng */
+        @keyframes float-classroom {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(-12deg) scale(0.85);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.45;
+            }
+            88% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(25px) rotate(18deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2.2rem;
+            animation: float-classroom linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        /* Ánh đèn lớp học dịu nhẹ */
+        @keyframes lamp-glow {
+            0%, 100% { transform: scale(1); opacity: 0.25; }
+            50% { transform: scale(1.08); opacity: 0.4; }
+        }
+
+        .lamp-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(75px);
+            animation: lamp-glow 9s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Hiệu ứng rung lắc khi chọn sai */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Bảng xanh khung gỗ Lớp Học */
+        .chalkboard-panel {
+            background: linear-gradient(145deg, rgba(27, 61, 46, 0.94) 0%, rgba(19, 44, 33, 0.96) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 8px solid #8c5830;
+            box-shadow:
+                0 25px 55px -12px rgba(0, 0, 0, 0.65),
+                inset 0 0 40px rgba(255, 255, 255, 0.05),
+                0 0 0 2px #b67b4b,
+                0 0 0 4px #5c371c;
+        }
+
+        /* Highlight phấn vàng cho từ khóa câu hỏi */
+        .question-text strong {
+            color: #fef08a; /* yellow-200 */
+            font-weight: 800;
+            font-size: 1.18em;
+            background: rgba(254, 240, 138, 0.14);
+            border-bottom: 2.5px dashed rgba(254, 240, 138, 0.75);
+            padding: 1px 10px;
+            border-radius: 8px;
+            text-shadow: 0 0 12px rgba(254, 240, 138, 0.3);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #132a1f; }
+        ::-webkit-scrollbar-thumb { background: #a16638; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c5854f; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative flex items-center justify-center p-4">
+
+    <!-- Background Layer: Không gian Lớp Học Bảng Xanh -->
+    <div id="background-layer" class="fixed inset-0 overflow-hidden" style="z-index: 0; pointer-events: none;">
+        <!-- Nền bảng xanh đậm có ô ly phấn mờ -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#1f4433] via-[#163326] to-[#0f241b]"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 38px 38px;"></div>
+
+        <!-- Ánh đèn lớp học ấm áp -->
+        <div class="lamp-orb w-96 h-96 bg-amber-200/30 -top-20 left-1/4"></div>
+        <div class="lamp-orb w-[28rem] h-[28rem] bg-emerald-400/20 bottom-0 -right-16" style="animation-delay: 3.5s;"></div>
+
+        <!-- Thanh gỗ gác phấn & cục tẩy bảng ở cạnh dưới -->
+        <div class="absolute bottom-0 inset-x-0 h-5 bg-gradient-to-b from-[#a86c3d] via-[#855028] to-[#593318] border-t-2 border-[#d19664]/70 shadow-[0_-4px_15px_rgba(0,0,0,0.45)] flex items-end justify-center gap-12 px-8">
+            <div class="w-14 h-2.5 bg-slate-100 rounded-sm mb-1.5 shadow-sm transform -rotate-2 opacity-90"></div>
+            <div class="w-10 h-2.5 bg-yellow-200 rounded-sm mb-1.5 shadow-sm transform rotate-3 opacity-90"></div>
+            <div class="w-20 h-4 bg-gradient-to-b from-amber-700 to-amber-900 border-b-4 border-stone-300 rounded-t-md mb-1 shadow-md"></div>
+            <div class="w-12 h-2.5 bg-pink-200 rounded-sm mb-1.5 shadow-sm transform -rotate-1 opacity-90 hidden sm:block"></div>
+        </div>
+
+        <!-- Container hiệu ứng vật dụng lớp học bay -->
+        <div id="floating-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div id="main-content" class="relative w-full max-w-4xl transition-all duration-500 mb-4" style="z-index: 10; pointer-events: auto;">
+        
+        <!-- START SCREEN -->
+        <div id="screen-start" class="chalkboard-panel rounded-3xl p-8 md:p-12 text-center transform hover:scale-[1.01] transition-transform duration-300">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]">🏫📚✏️</div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-5 text-yellow-200 heading-font drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">
+                Cultural Diversity 6
+            </h1>
+            <p class="text-lg md:text-xl text-emerald-100/90 mb-8 font-bold">
+                <span id="total-count" class="font-black text-yellow-200 bg-white/10 px-3 py-1 rounded-lg border border-yellow-200/40 shadow-sm"></span> Từ Vựng Mới 📝
+            </p>
+            <button id="btn-start" class="px-9 py-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:via-yellow-300 hover:to-amber-400 text-emerald-950 font-black rounded-full text-xl md:text-2xl shadow-[0_10px_25px_rgba(0,0,0,0.35)] transition-all cursor-pointer transform hover:-translate-y-1 heading-font tracking-wide">
+                Vào Lớp Học 🔔
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-emerald-200/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- PLAYING SCREEN -->
+        <div id="screen-playing" class="chalkboard-panel rounded-3xl p-6 md:p-10 hidden">
+            <!-- Header: Progress & Score -->
+            <div class="flex justify-between items-center mb-5 border-b-2 border-dashed border-white/20 pb-4">
+                <span id="progress-text" class="text-yellow-200 font-bold tracking-widest uppercase text-lg md:text-xl heading-font">
+                    TIẾT HỌC 1
+                </span>
+                <span id="score-text" class="bg-white/10 border-2 border-yellow-300/50 px-4 py-1 rounded-full text-yellow-200 font-extrabold text-sm md:text-base shadow-sm">
+                    Điểm: 0 ⭐
+                </span>
+            </div>
+
+            <!-- Question -->
+            <div class="mb-6 bg-black/20 p-6 rounded-2xl border-2 border-dashed border-white/20 shadow-inner">
+                <h2 id="question-text" class="text-2xl md:text-3xl font-bold leading-relaxed question-text text-white whitespace-pre-wrap"></h2>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-8">
+                <!-- Buttons will be injected here by JS -->
+            </div>
+
+            <!-- Explanation & Next Button -->
+            <div id="explanation-container" class="transition-all duration-500 overflow-hidden max-h-0 opacity-0">
+                <div class="bg-[#fffdf2] border-l-8 border-amber-500 rounded-r-2xl p-5 md:p-6 mb-6 shadow-lg relative overflow-hidden">
+                    <div id="rationale-text" class="hidden text-base md:text-lg">
+                        <span id="rationale-content" class="block text-slate-800 font-semibold"></span>
+                    </div>
+                </div>
+                
+                <button id="btn-next" class="w-full py-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:via-yellow-300 hover:to-amber-400 text-emerald-950 font-black rounded-2xl text-xl md:text-2xl shadow-[0_8px_22px_rgba(0,0,0,0.3)] transition-all flex justify-center items-center gap-2 cursor-pointer transform hover:-translate-y-0.5 heading-font tracking-wide">
+                    Tiếp Theo
+                </button>
+            </div>
+            <div class="mt-6 text-center text-xs md:text-sm text-emerald-200/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="chalkboard-panel rounded-3xl p-8 md:p-10 text-center transform hover:scale-[1.02] transition-transform duration-300 hidden">
+            <div class="text-6xl md:text-7xl mb-5 drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]">🎓📝🏆</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-3 text-yellow-200 heading-font tracking-tight">
+                Bảng Tổng Kết
+            </h1>
+            <p id="final-message" class="text-base md:text-lg text-emerald-100/90 mb-8 font-bold"></p>
+
+            <!-- Bảng Tổng Kết (kiểu trang vở học sinh) -->
+            <div class="max-w-md mx-auto bg-[#fffdf5] border-2 border-amber-300 rounded-2xl p-6 text-left shadow-xl mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-amber-500 via-yellow-400 to-emerald-600"></div>
+                <h3 class="text-2xl font-bold text-emerald-900 mb-5 border-b-2 border-dashed border-amber-200 pb-3 text-center heading-font">Kết Quả</h3>
+                <ul class="space-y-4 text-slate-800 text-sm md:text-base font-bold">
+                    <li class="flex justify-between items-center border-b border-amber-100 pb-2">
+                        <span class="flex items-center gap-2">🕒 Thời gian:</span> 
+                        <span id="end-time" class="text-emerald-700 text-xs md:text-sm font-mono"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-amber-100 pb-2">
+                        <span class="flex items-center gap-2">✅ Thuộc bài (đúng lần 1):</span> 
+                        <span id="stat-correct" class="font-black text-emerald-600 text-2xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-amber-100 pb-2">
+                        <span class="flex items-center gap-2">⚠️ Nhớ mang máng (đúng lần 2):</span> 
+                        <span id="stat-second" class="font-black text-amber-500 text-2xl heading-font"></span>
+                    </li>
+                    <li class="flex justify-between items-center pb-1">
+                        <span class="flex items-center gap-2">❌ Cần chép phạt (sai 2 lần):</span> 
+                        <span id="stat-wrong" class="font-black text-rose-500 text-2xl heading-font"></span>
+                    </li>
+                </ul>
+            </div>
+            
+            <button id="btn-restart" class="px-9 py-4 bg-white/10 hover:bg-white/20 border-2 border-yellow-300 text-yellow-200 hover:text-white font-black rounded-full text-xl transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer shadow-md heading-font tracking-wide">
+                🔄 Ôn Bài Lại
+            </button>
+            <div class="mt-8 text-xs md:text-sm text-emerald-200/50 font-bold tracking-widest uppercase">© Copyright 2026 by Hoang Truong English</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database 42 Cụm từ vựng - Chủ đề Cultural Diversity 6
+        const rawVocab = [
+            ["adjust to", "v", "/əˈdʒʌst tuː/", "thích nghi với", "New students need to adjust to a different culture when they study abroad."],
+            ["originate from", "v", "/əˈrɪdʒɪneɪt frɒm/", "bắt nguồn từ", "Many cultural traditions originate from ancient beliefs and local customs."],
+            ["stem from", "v", "/stem frɒm/", "bắt nguồn từ", "Cultural misunderstandings often stem from language differences and lack of knowledge."],
+            ["open up about", "v", "/ˈəʊpən ʌp əˈbaʊt/", "cởi mở về", "People feel more comfortable when they open up about their cultural experiences with others."],
+            ["keep up with", "v", "/kiːp ʌp wɪð/", "theo kịp", "It is important to keep up with global trends to understand modern cultural changes."],
+            ["stay updated with", "v", "/steɪ ʌpˈdeɪtɪd wɪð/", "cập nhật", "People stay updated with world news to learn about different cultures."],
+            ["stay up-to-date with", "v", "/steɪ ˌʌp tə ˈdeɪt wɪð/", "cập nhật mới nhất", "Students stay up-to-date with cultural topics by reading and watching international media."],
+            ["look up to", "v", "/lʊk ʌp tuː/", "ngưỡng mộ", "Many young people look up to individuals who promote cultural understanding."],
+            ["come together", "v", "/kʌm təˈɡeðə/", "tụ họp", "People from different backgrounds come together during cultural festivals."],
+            ["take on", "v", "/teɪk ɒn/", "đảm nhận", "Organizations take on projects that support cultural diversity and inclusion."],
+            ["undertake", "v", "/ˌʌndəˈteɪk/", "đảm nhận", "Governments undertake programs to promote cultural exchange between countries."],
+            ["settle into", "v", "/ˈsetl ˈɪntuː/", "ổn định với", "Immigrants need time to settle into a new environment and lifestyle."],
+            ["speak up for", "v", "/spiːk ʌp fɔː/", "lên tiếng bảo vệ", "People should speak up for minority groups when they face unfair treatment."],
+            ["advocate for", "v", "/ˈædvəkeɪt fɔː/", "ủng hộ", "Many organizations advocate for equal rights in multicultural societies."],
+            ["get over", "v", "/ɡet ˈəʊvə/", "vượt qua", "People need time to get over cultural shock when they move abroad."],
+            ["recover from", "v", "/rɪˈkʌvə frɒm/", "hồi phục", "Individuals slowly recover from difficult experiences in a new cultural environment."],
+            ["go through", "v", "/ɡəʊ θruː/", "trải qua", "Many immigrants go through challenges before they feel accepted in a new society."],
+            ["endure", "v", "/ɪnˈdjʊə/", "chịu đựng", "Some communities endure hardships to protect their cultural identity."],
+            ["catch on", "v", "/kætʃ ɒn/", "hiểu ra", "It takes time for new cultural ideas to catch on in traditional societies."],
+            ["grasp", "v", "/ɡrɑːsp/", "nắm bắt", "Students try to grasp cultural differences through real-life experiences."],
+            ["pass down", "v", "/pɑːs daʊn/", "truyền lại", "Families pass down traditions to younger generations."],
+            ["hand down", "v", "/hænd daʊn/", "truyền lại", "Cultural values are hand down through stories and practices."],
+            ["resort to", "v", "/rɪˈzɔːt tuː/", "dùng đến", "People sometimes resort to simple communication methods when language is a barrier."],
+            ["fall back on", "v", "/fɔːl bæk ɒn/", "dựa vào", "Individuals fall back on their cultural roots during difficult times."],
+            ["bring in", "v", "/brɪŋ ɪn/", "đưa vào", "Governments bring in new policies to support cultural diversity."],
+            ["enact", "v", "/ɪˈnækt/", "ban hành", "Authorities enact laws to protect minority rights in society."],
+            ["implement", "v", "/ˈɪmplɪment/", "thực hiện", "Schools implement programs that encourage cultural exchange."],
+            ["oppose", "v", "/əˈpəʊz/", "phản đối", "Some groups oppose changes that affect traditional cultural values."],
+            ["defy", "v", "/dɪˈfaɪ/", "thách thức", "Some individuals defy social norms to express their cultural identity."],
+            ["postpone", "v", "/pəˈspəʊn/", "trì hoãn", "Organizers postpone events due to cultural misunderstandings."],
+            ["put it on hold", "v", "/pʊt ɪt ɒn həʊld/", "tạm hoãn", "They decide to put it on hold until they find a better solution."],
+            ["come up with", "v", "/kʌm ʌp wɪð/", "nghĩ ra", "People try to come up with ideas to improve cultural understanding."],
+            ["reach out to", "v", "/riːtʃ aʊt tuː/", "tiếp cận", "Organizations reach out to communities to build stronger connections."],
+            ["back up", "v", "/bæk ʌp/", "hỗ trợ", "Friends back up each other when facing cultural challenges."],
+            ["go along with", "v", "/ɡəʊ əˈlɒŋ wɪð/", "đồng ý", "Some people go along with new cultural trends to fit into society."],
+            ["get on with", "v", "/ɡet ɒn wɪð/", "hòa hợp", "People learn to get on with others from different cultural backgrounds."],
+            ["fabricate", "v", "/ˈfæbrɪkeɪt/", "bịa đặt", "Some media fabricate stories that create negative views about cultures."],
+            ["constitute", "v", "/ˈkɒnstɪtjuːt/", "cấu thành", "Shared values constitute the foundation of a strong community."],
+            ["reconcile", "v", "/ˈrekənsaɪl/", "hòa giải", "People try to reconcile cultural differences through communication."],
+            ["compensate", "v", "/ˈkɒmpenseɪt/", "bù đắp", "Education can compensate for lack of cultural understanding."],
+            ["let go of", "v", "/let ɡəʊ əv/", "buông bỏ", "People need to let go of prejudice to accept diversity."],
+            ["release", "v", "/rɪˈliːs/", "giải phóng", "Open discussions help release tension between different cultural groups."]
+        ];
+
+        document.getElementById('total-count').innerText = rawVocab.length;
+
+        // Sinh Quiz Động và Xáo trộn
+        const quizData = rawVocab.map((item, index) => {
+            const word = item[0];
+            const type = item[1];
+            const ipa = item[2];
+            const meaning = item[3];
+            const example = item[4];
+
+            let wrongMeanings = [];
+            
+            // Random 3 đáp án nhiễu khác nghĩa đúng và không trùng nhau
+            while (wrongMeanings.length < 3) {
+                const randomItem = rawVocab[Math.floor(Math.random() * rawVocab.length)];
+                if (randomItem[3] !== meaning && !wrongMeanings.includes(randomItem[3])) {
+                    wrongMeanings.push(randomItem[3]);
+                }
+            }
+            
+            const options = [
+                { text: meaning, isCorrect: true },
+                { text: wrongMeanings[0], isCorrect: false },
+                { text: wrongMeanings[1], isCorrect: false },
+                { text: wrongMeanings[2], isCorrect: false }
+            ];
+
+            return {
+                questionNumber: index + 1,
+                word: word,
+                question: `Nghĩa của cụm từ **${word}** là gì?`,
+                answerOptions: options,
+                rationale: `
+                    <div class="flex items-center flex-wrap gap-2 md:gap-3 mb-2 md:mb-3">
+                        <span class="text-2xl md:text-3xl font-bold text-emerald-900 heading-font">${word}</span>
+                        <span class="bg-amber-100 border border-amber-400 px-2.5 py-0.5 rounded-md text-amber-900 font-bold text-sm md:text-base shadow-sm">${type}</span>
+                        <span class="text-emerald-700 tracking-wide font-bold text-base md:text-lg">${ipa}</span>
+                        <button onclick="speakWord('${word.replace(/'/g, "\\'")}')" class="p-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full transition-colors flex items-center justify-center w-9 h-9 md:w-10 md:h-10 shadow-md cursor-pointer" title="Nghe phát âm">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="text-slate-700 font-semibold text-base md:text-lg leading-relaxed mt-3 border-t border-amber-200 pt-3">
+                        <span class="text-amber-600 text-xl">✏️</span> <span class="font-medium italic text-slate-800">${example}</span>
+                    </div>`
+            };
+        });
+
+        // Tạo hiệu ứng vật dụng lớp học bay lơ lửng
+        function createFloatingItems() {
+            const container = document.getElementById('floating-container');
+            const icons = ['📚', '✏️', '📐', '📏', '📝', '🔔', '🎒', '📖'];
+
+            for (let i = 0; i < 24; i++) {
+                const item = document.createElement('div');
+                item.className = 'floating-item';
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.left = `${Math.random() * 100}%`;
+                item.style.animationDuration = `${Math.random() * 15 + 11}s`;
+                item.style.animationDelay = `${Math.random() * 16}s`;
+                item.style.fontSize = `${Math.random() * 1.0 + 1.5}rem`;
+                container.appendChild(item);
+            }
+        }
+
+        // Biến trạng thái
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctSecondTry = 0;
+        let failedQuestions = 0;
+        let attempts = 0; 
+        let hasAnswered = false;
+        let currentShuffledOptions = []; 
+
+        // DOM Elements
+        const screenStart = document.getElementById('screen-start');
+        const screenPlaying = document.getElementById('screen-playing');
+        const screenEnd = document.getElementById('screen-end');
+        
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationContainer = document.getElementById('explanation-container');
+        
+        const rationaleText = document.getElementById('rationale-text');
+        const rationaleContent = document.getElementById('rationale-content');
+        const btnNext = document.getElementById('btn-next');
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function formatMarkdownBold(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctSecondTry = 0;
+            failedQuestions = 0;
+            hasAnswered = false;
+            
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenPlaying.classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            attempts = 0;
+            
+            const currentQ = quizData[currentQuestionIndex];
+            
+            progressText.innerText = `TIẾT HỌC ${currentQuestionIndex + 1} / ${quizData.length}`;
+            scoreText.innerText = `Điểm: ${score} ⭐`;
+            
+            questionText.innerHTML = formatMarkdownBold(currentQ.question);
+            
+            currentShuffledOptions = shuffleArray(currentQ.answerOptions);
+            
+            optionsContainer.innerHTML = '';
+            currentShuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-white/10 border-white/25 hover:bg-yellow-200/15 hover:border-yellow-300 hover:shadow-[0_6px_18px_rgba(254,240,138,0.18)] text-slate-50 cursor-pointer shadow-sm font-bold";
+                btn.innerText = option.text;
+                btn.onclick = () => handleAnswer(index, option.isCorrect);
+                optionsContainer.appendChild(btn);
+            });
+
+            explanationContainer.classList.remove('max-h-[800px]', 'opacity-100');
+            explanationContainer.classList.add('max-h-0', 'opacity-0');
+            rationaleText.className = "hidden"; 
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                btnNext.innerText = 'Câu Tiếp Theo ➔';
+            } else {
+                btnNext.innerText = 'Nộp Bài Kiểm Tra 🔔';
+            }
+        }
+
+        function handleAnswer(selectedIndex, isCorrect) {
+            if (hasAnswered) return;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const buttons = optionsContainer.children;
+            const btn = buttons[selectedIndex];
+
+            if (isCorrect) {
+                hasAnswered = true;
+                if (attempts === 0) {
+                    score++; 
+                    scoreText.innerText = `Điểm: ${score} ⭐`;
+                } else if (attempts === 1) {
+                    correctSecondTry++; 
+                }
+                
+                // Đáp án đúng: Phấn xanh lá sáng nổi bật
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-400/25 border-emerald-300 text-emerald-100 shadow-[0_6px_20px_rgba(52,211,153,0.3)] font-black";
+                
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i !== selectedIndex && !buttons[i].classList.contains('bg-rose-500/25')) {
+                        buttons[i].className += " opacity-40 cursor-not-allowed";
+                    }
+                }
+                
+                speakWord(currentQ.word);
+                showRationale(currentQ);
+            } else {
+                attempts++;
+                
+                // Đáp án sai: Phấn đỏ + rung lắc
+                btn.className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-rose-500/25 border-rose-400 text-rose-200 animate-shake";
+                btn.disabled = true; 
+                
+                setTimeout(() => {
+                    btn.classList.remove('animate-shake');
+                }, 400);
+
+                if (attempts >= 2) {
+                    hasAnswered = true;
+                    failedQuestions++; 
+                    
+                    for (let i = 0; i < buttons.length; i++) {
+                        buttons[i].disabled = true;
+                        if (currentShuffledOptions[i].isCorrect) {
+                            buttons[i].className = "text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-300 text-base md:text-lg bg-emerald-400/25 border-emerald-300 text-emerald-100 shadow-[0_6px_20px_rgba(52,211,153,0.3)] font-black";
+                        } else if (!buttons[i].classList.contains('bg-rose-500/25')) {
+                            buttons[i].className += " opacity-40 cursor-not-allowed";
+                        }
+                    }
+                    speakWord(currentQ.word);
+                    showRationale(currentQ);
+                }
+            }
+        }
+
+        function showRationale(currentQ) {
+            rationaleContent.innerHTML = currentQ.rationale;
+            rationaleText.className = "block text-base md:text-lg";
+            
+            explanationContainer.classList.remove('max-h-0', 'opacity-0');
+            explanationContainer.classList.add('max-h-[800px]', 'opacity-100');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            screenPlaying.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+            
+            const finalMessage = document.getElementById('final-message');
+            if (score >= quizData.length * 0.9) {
+                finalMessage.innerText = "Xuất sắc đạt điểm 10! Học, Học nữa, Học mãi! 🏫✨";
+            } else if (score >= quizData.length * 0.5) {
+                finalMessage.innerText = "Tiến bộ rất tốt! Học, Học nữa, Học mãi! 📚";
+            } else {
+                finalMessage.innerText = "Cần ôn lại vở ghi một chút nhé. Thử làm lại bài kiểm tra nào! ✏️";
+            }
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('vi-VN');
+            
+            document.getElementById('end-time').innerText = `${timeString}, ${dateString}`;
+            document.getElementById('stat-correct').innerText = `${score}`;
+            document.getElementById('stat-second').innerText = `${correctSecondTry}`;
+            document.getElementById('stat-wrong').innerText = `${failedQuestions}`;
+        }
+
+        // Phát âm giọng Anh-Úc (en-AU)
+        let availableVoices = [];
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                availableVoices = window.speechSynthesis.getVoices();
+            };
+        }
+
+        window.speakWord = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const auVoices = availableVoices.filter(v => v.lang.startsWith('en-AU'));
+                if (auVoices.length > 0) {
+                    const preferredVoice = auVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || auVoices[0];
+                    utterance.voice = preferredVoice;
+                } else {
+                    const englishVoices = availableVoices.filter(v => v.lang.startsWith('en'));
+                    if (englishVoices.length > 0) {
+                        utterance.voice = englishVoices[0];
+                    }
+                }
+                
+                utterance.lang = 'en-AU';
+                utterance.rate = 0.85; 
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                try { window.speechSynthesis.speak(utterance); } catch (e) {}
+            }
+        };
+
+        function initApp() {
+            createFloatingItems();
+            document.getElementById('btn-start').addEventListener('click', startGame);
+            document.getElementById('btn-restart').addEventListener('click', startGame);
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    if (!screenPlaying.classList.contains('hidden') && hasAnswered) {
+                        event.preventDefault(); 
+                        nextQuestion();
+                    } else if (!screenStart.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    } else if (!screenEnd.classList.contains('hidden')) {
+                        event.preventDefault();
+                        startGame();
+                    }
+                }
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
